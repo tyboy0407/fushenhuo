@@ -258,13 +258,44 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .lcard.want{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .wantrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .wantrow .check{margin-top:0;font-weight:500}
-.lbody>.wantrow{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-.lbody>.wantrow+.row{margin-top:0}
+.lbody>.wantbox{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.lbody>.wantbox+.row{margin-top:4px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--field);border-radius:8px;overflow:hidden;background:var(--surface)}
 .qty button{border:0;background:none;width:32px;height:32px;font-size:16px;line-height:1}
 .qty span{min-width:36px;padding:0 2px;text-align:center;font:500 14px var(--mono);white-space:nowrap}
 .wantrow .sub{font:500 13px var(--mono);color:var(--muted)}
 .wantrow .sub.warnt{font-family:var(--sans);color:var(--warn)}
+/* 收藏庫：訂金、付款狀態 */
+.paybox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;margin-top:6px}
+.paybox label{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.paybox select,.paybox input{width:100%;min-width:0;border:1px solid var(--field);background:var(--paper);color:var(--ink);border-radius:7px;padding:5px 8px;min-height:34px;font-size:14px}
+.paybox input{font:500 14.5px var(--mono)}
+.paybox select[data-pay="deposit"]{background:var(--warn-soft);color:var(--warn);border-color:var(--warn);font-weight:500}
+.paybox select[data-pay="full"]{background:var(--ok-soft);color:var(--ok);border-color:var(--ok);font-weight:500}
+.paybox select option{background:var(--paper);color:var(--ink);font-weight:400}
+.paybox .paytxt{grid-column:1/-1;margin:0;font:500 13px var(--mono);color:var(--muted)}
+.paybox .paytxt.hint{font-family:var(--sans)}
+.paybox .paytxt.warnt{font-family:var(--sans);color:var(--warn)}
+.paybox .paytxt.done{color:var(--ok)}
+/* 比較表的欄位窄、小螢幕的卡片也窄：標籤改放在欄位上方，選單的字才不會被切掉 */
+.wantcell .paybox{grid-template-columns:minmax(0,1fr);gap:3px}
+.wantcell .paybox select,.wantcell .paybox input{margin-bottom:4px}
+@media (max-width:360px){
+  .paybox{grid-template-columns:minmax(0,1fr);gap:3px}
+  .paybox select,.paybox input{margin-bottom:4px}
+}
+/* 預算區：已付／待付 */
+.paysum{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.payhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.payhead b{font-weight:500}
+.payhead span{font:500 12.5px var(--mono);color:var(--muted)}
+.paybar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:7px 0 8px}
+.paybar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.paynums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.paynums dt{font-size:12.5px;color:var(--muted)}
+.paynums dd{margin:0;font:600 15px var(--mono);white-space:nowrap}
+.paynums div:last-child{text-align:right}
+.paysum .small-note{margin:6px 0 0}
 
 /* 立面圖 */
 .wall{fill:var(--struct)} .room{fill:var(--paper)} .floor{stroke:var(--ink);stroke-width:1.2}
@@ -387,6 +418,7 @@ body.full .hint,body.full #addDecor{display:none}
   .seg button{min-height:44px;padding:6px 16px}
   .slot-head{min-height:44px}
   .qty button{width:44px;height:44px}
+  .paybox select,.paybox input{min-height:44px;font-size:16px}
   .check{min-height:44px} .check input{width:24px;height:24px}
   .fld input,.fld select,.fld textarea,.inline input{min-height:44px;font-size:16px}
   .fld input[type=number]{font-size:16px}
@@ -486,6 +518,7 @@ body.full .hint,body.full #addDecor{display:none}
       <div class="bud-side">
         <label class="fld bud-total"><span>預算總額（元）</span><input id="lib-budget" type="number" inputmode="numeric" min="0" step="1000" placeholder="例如 300000"></label>
         <div id="budLegend"></div>
+        <div id="budPay" hidden></div>
         <p class="small-note" id="budNote" role="status"></p>
       </div>
     </section>
@@ -605,10 +638,14 @@ function s(tag, a, ...kids){ const e=document.createElementNS(NS,tag); setAttrs(
 function keepFocus(box, draw){
   const a=document.activeElement, on=!!a && a!==document.body && box.contains(a);
   const k=on ? a.getAttribute('data-k') : null, id=on ? a.id : '';
+  let caret=null;                                   // 文字輸入框：連游標位置一起留住
+  try { if (on && a.tagName==='INPUT' && typeof a.selectionStart==='number') caret=[a.selectionStart,a.selectionEnd,a.value]; } catch(e){}
   draw();
   if (!on || a.isConnected) return;
   const el=k!=null ? [...box.querySelectorAll('[data-k]')].find(q=>q.getAttribute('data-k')===k) : (id ? document.getElementById(id) : null);
-  if (el && box.contains(el)) el.focus({preventScroll:true});
+  if (!el || !box.contains(el)) return;
+  el.focus({preventScroll:true});
+  if (caret && el.value===caret[2]) try { el.setSelectionRange(caret[0],caret[1]); } catch(e){}
 }
 const clone = o => JSON.parse(JSON.stringify(o));
 const okColor = c => /^#[0-9a-fA-F]{6}$/.test(c||'') ? c : '';
@@ -1541,10 +1578,23 @@ const money = v => 'NT$ '+Math.round(v).toLocaleString('zh-TW');
 const budgetTotal = () => { const b=S.data.settings && S.data.settings.budget, x=b ? Number(b.total) : NaN; return Number.isFinite(x) && x>0 ? x : 0; };
 const qtyOf = f => { const q=Math.floor(Number(f.qty)); return q>=1 ? Math.min(q,999) : 1; };
 const costOf = f => f.want && hasPrice(f) ? Number(f.price)*qtyOf(f) : 0;
+// 付款狀態：'' 還沒付、'deposit' 已付訂金、'full' 已付清。訂金是整筆（不是每一件）的金額
+const PAYS=[['','還沒付款'],['deposit','已付訂金'],['full','已付清']];
+const payOf = f => f.pay==='deposit' || f.pay==='full' ? f.pay : '';
+const depOf = f => { const x=Number(f.deposit); return f.deposit!=='' && f.deposit!=null && Number.isFinite(x) && x>0 ? Math.round(x) : 0; };
+// 已經付出去的錢：付清算總價；付訂金算訂金（不會超過總價；還沒填價格時照訂金算）
+const paidOf = f => { if (!f.want) return 0; const p=payOf(f);
+  return p==='full' ? costOf(f) : p==='deposit' ? (hasPrice(f) ? Math.min(depOf(f),costOf(f)) : depOf(f)) : 0; };
+const dueOf = f => Math.max(0, costOf(f)-paidOf(f));
 function budgetStats(){
-  const by={furniture:0,appliance:0,decor:0,'':0}; let count=0, noPrice=0;
-  for (const [,f] of furnAll()){ if (!f.want) continue; count++; if (!hasPrice(f)) noPrice++; by[topOf(f)]+=costOf(f); }
-  return {by,count,noPrice,spent:by.furniture+by.appliance+by.decor+by[''],total:budgetTotal()};
+  const by={furniture:0,appliance:0,decor:0,'':0}; let count=0, noPrice=0, paid=0, due=0, nFull=0, nDep=0;
+  for (const [,f] of furnAll()){
+    if (!f.want) continue;
+    count++; if (!hasPrice(f)) noPrice++; by[topOf(f)]+=costOf(f);
+    paid+=paidOf(f); due+=dueOf(f);
+    const p=payOf(f); if (p==='full') nFull++; else if (p==='deposit') nDep++;
+  }
+  return {by,count,noPrice,paid,due,nFull,nDep,spent:by.furniture+by.appliance+by.decor+by[''],total:budgetTotal()};
 }
 function renderBudget(){
   const st=budgetStats(), B=st.total, over=B>0 && st.spent>B, left=Math.max(0,B-st.spent);
@@ -1572,6 +1622,21 @@ function renderBudget(){
   const rows=parts.map(p=>row(p.cls,p.name,p.v));
   if (B>0) rows.push(over ? row('over','超出預算',st.spent-B,'sum over') : row('rest','剩餘預算',left,'sum'));
   $('#budLegend').replaceChildren(h('ul',{class:'bud-legend'}, ...rows));
+  // 付款進度：勾了「確定要」的東西，已經付了多少、還要付多少
+  const payEl=$('#budPay'); payEl.hidden=!st.count;
+  if (st.count){
+    const all=st.paid+st.due, ratio=all>0 ? st.paid/all*100 : 0, pct=ratio>0 && ratio<1 ? 1 : Math.round(ratio);
+    const nNone=st.count-st.nFull-st.nDep, kinds=[];
+    if (st.nFull) kinds.push('已付清 '+st.nFull+' 件'); if (st.nDep) kinds.push('已付訂金 '+st.nDep+' 件'); if (nNone) kinds.push('還沒付款 '+nNone+' 件');
+    payEl.replaceChildren(h('div',{class:'paysum'},
+      h('div',{class:'payhead'}, h('b',{text:'付款進度'}), h('span',{text:all>0 ? '已付 '+pct+'%' : '—'})),
+      h('div',{class:'paybar',role:'progressbar','aria-label':'已付款的比例','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(pct),
+        'aria-valuetext':'已付 '+money(st.paid)+'，待付 '+money(st.due)}, h('i',{style:'width:'+ratio.toFixed(2)+'%'})),
+      h('dl',{class:'paynums'},
+        h('div',{}, h('dt',{text:'已付'}), h('dd',{text:money(st.paid)})),
+        h('div',{}, h('dt',{text:'待付'}), h('dd',{text:money(st.due)}))),
+      h('p',{class:'small-note',text:kinds.join('、')+'。'})));
+  } else payEl.replaceChildren();
   const inp=$('#lib-budget'); if (document.activeElement!==inp) inp.value=B>0 ? String(B) : '';
   const note=[st.count ? '已勾選 '+st.count+' 件，合計 '+money(st.spent)+'。' : '在下面的清單勾選「確定要」，金額就會算進來。'];
   if (st.noPrice) note.push('其中 '+st.noPrice+' 件還沒填價格，沒有算進去。');
@@ -1595,10 +1660,52 @@ function refreshItem(id){
   const old=L.mode==='cards' && [...document.querySelectorAll('#libBody .lcard')].find(q=>q.dataset.card===id);
   if (f && old) keepFocus($('#libBody'), ()=>old.replaceWith(libCard(id,f))); else renderLibBody();
 }
+function setPay(id, v){
+  const f=S.data.furniture && S.data.furniture[id]; if (!f) return;
+  f.pay=v==='deposit' || v==='full' ? v : '';
+  save('furniture/'+id); refreshItem(id);
+}
+// 訂金邊打邊存：只更新預算和這一行說明，不重畫卡片，才不會打到一半游標跑掉
+function setDeposit(id, inp){
+  const f=S.data.furniture && S.data.furniture[id]; if (!f) return;
+  const half=inp.value.replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)), clean=half.replace(/\D/g,'').slice(0,9);
+  if (clean!==inp.value) inp.value=clean;
+  const x=parseInt(clean,10);
+  f.deposit=x>0 ? x : '';
+  save('furniture/'+id); renderBudget();
+  const p=inp.closest('.paybox').querySelector('.paytxt'), [t,cls]=payInfo(f);
+  if (p){ p.textContent=t; p.className='paytxt'+(cls?' '+cls:''); p.hidden=!t; }
+}
+function payInfo(f){
+  const p=payOf(f), dep=depOf(f), cost=costOf(f);
+  if (p==='full') return hasPrice(f) ? ['已付 '+money(cost),'done'] : ['',''];    // 沒填價格時，上面那一行已經提醒過了
+  if (p!=='deposit') return ['',''];
+  if (!dep) return ['填入訂金，就會算出尾款。','hint'];
+  if (!hasPrice(f)) return ['還沒填價格，算不出尾款。','warnt'];
+  if (dep>cost) return ['訂金比總價 '+money(cost)+' 還多，請確認。','warnt'];
+  return ['尾款 '+money(cost-dep),''];
+}
+function payBox(id, f){
+  const p=payOf(f), box=h('div',{class:'paybox'},
+    h('label',{for:'pay-'+id,text:'付款'}),
+    h('select',{id:'pay-'+id,'data-k':'pay-'+id,'data-pay':p,onchange:e=>setPay(id,e.target.value)},
+      ...PAYS.map(([v,t])=>h('option',{value:v,selected:v===p,text:t}))));
+  if (p==='deposit'){
+    const on=e=>{ if (!e.isComposing) setDeposit(id,e.target); };
+    box.append(h('label',{for:'dep-'+id,text:'訂金'}),
+      h('input',{id:'dep-'+id,'data-k':'dep-'+id,type:'text',inputmode:'numeric',autocomplete:'off',placeholder:'例如 5000',
+        value:depOf(f) ? String(depOf(f)) : '',oninput:on,oncompositionend:e=>setDeposit(id,e.target)}));
+  }
+  const [t,cls]=payInfo(f);
+  box.append(h('p',{class:'paytxt'+(cls?' '+cls:''),text:t,hidden:!t}));
+  return box;
+}
 function wantRow(id, f){
   const row=h('div',{class:'wantrow'}, h('label',{class:'check'},
     h('input',{type:'checkbox','data-k':'want-'+id,checked:!!f.want,onchange:e=>setWant(id,e.target.checked)}), h('span',{text:'確定要'})));
-  if (!f.want) return row;
+  const wrap=h('div',{class:'wantbox'}, row);
+  if (!f.want) return wrap;
+  wrap.append(payBox(id,f));
   const q=qtyOf(f);
   row.append(h('span',{class:'qty',role:'group','aria-label':'數量'},
     h('button',{type:'button','data-k':'qm-'+id,'aria-label':'數量減一',disabled:q<=1,text:'−',onclick:()=>setQty(id,q-1)}),
@@ -1606,7 +1713,7 @@ function wantRow(id, f){
     h('button',{type:'button','data-k':'qp-'+id,'aria-label':'數量加一',disabled:q>=999,text:'＋',onclick:()=>setQty(id,q+1)})));
   const sub=hasPrice(f) ? (q>1 ? '小計 '+money(costOf(f)) : '') : '還沒填價格，沒算進預算';
   if (sub) row.append(h('span',{class:'sub'+(hasPrice(f)?'':' warnt'),text:sub}));
-  return row;
+  return wrap;
 }
 
 function renderLib(){ renderBudget(); renderLibCats(); renderLibTools(); renderLibForm(); renderLibBody(); }
@@ -1793,9 +1900,10 @@ async function saveLibForm(btn){
   let url=F.url.trim(); if (url && !/^https?:\/\//i.test(url)) url='https://'+url; if (/\s/.test(url)) url='';
   const specs={}; for (const [k,v] of Object.entries(F.specs||{})){ const t=String(v||'').trim(); if (t) specs[k]=t; }
   const cat=catOf(F.cat) && okTop(catOf(F.cat).top)===F.top ? F.cat : '';
-  // 「確定要」和數量不在這張表單裡，沿用目前的值
+  // 「確定要」、數量、付款不在這張表單裡，沿用目前的值
   const rec={name,top:F.top,cat,price:price>=0?price:'',shop:F.shop.trim(),url,w:dim(F.w),d:dim(F.d),h:dim(F.h),
-             color:okColor(F.color),note:F.note.trim(),photo,thumb,specs,want:!!(old && old.want),qty:old?qtyOf(old):1,ts:old?old.ts:Date.now()};
+             color:okColor(F.color),note:F.note.trim(),photo,thumb,specs,want:!!(old && old.want),qty:old?qtyOf(old):1,
+             pay:old?payOf(old):'',deposit:old && depOf(old) ? depOf(old) : '',ts:old?old.ts:Date.now()};
   if (!S.data.furniture) S.data.furniture={};
   S.data.furniture[id]=rec; save('furniture/'+id); syncPlaced(id,old,rec);
   if (F.fileUrl) URL.revokeObjectURL(F.fileUrl);
@@ -1863,7 +1971,7 @@ function libTable(list, c){
   const body=[
     tr('圖片',(id,f)=>photoImg(f,'thumb big')||''),
     tr('名稱',(id,f)=>h('span',{class:'cname'}, okColor(f.color)?h('span',{class:'dot',style:'--c:'+okColor(f.color)}):null, f.name||'未命名'),'hd'),
-    tr('確定要',(id,f)=>wantRow(id,f),'wantcell'),
+    tr('確定要／付款',(id,f)=>wantRow(id,f),'wantcell'),
     tr('價格',(id,f)=>hasPrice(f)?h('span',{class:'num'+(low!==null && Number(f.price)===low?' min':''),text:priceText(f)+(low!==null && Number(f.price)===low?'（最低）':'')}):'',null,true),
     tr('店家／品牌',(id,f)=>f.shop,null,true),
     tr('寬',(id,f)=>num(f.w),null,true), tr('深',(id,f)=>num(f.d),null,true), tr('高',(id,f)=>num(f.h),null,true)
