@@ -13,6 +13,7 @@
 :root{
   --bg:#ECEFEC; --surface:#FFFFFF; --paper:#FAFBF9; --ink:#1B2628; --muted:#5A696C; --line:#CBD3D1;
   --accent:#0B6B78; --accent-soft:#D8EBEE; --furn:#A85F06; --furn-soft:#F8E6C9;
+  --c1:#0B6B78; --c2:#C2780E; --c3:#8E6BC9;
   --ok:#256F45; --ok-soft:#DDF0E4; --bad:#B5362A; --bad-soft:#F8DFDB;
   --struct:#39464A; --cab:#E9EEEC; --warn-soft:#FBEFD2; --warn:#7A5200; --field:#7C898B;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -23,6 +24,7 @@
   :root{
     --bg:#111617; --surface:#1A2122; --paper:#151B1C; --ink:#E5EBEA; --muted:#93A2A4; --line:#313D40;
     --accent:#5FC6D3; --accent-soft:#16383E; --furn:#E8A548; --furn-soft:#3D2E14;
+    --c1:#5FC6D3; --c2:#E8A548; --c3:#B79AE8;
     --ok:#74C996; --ok-soft:#173424; --bad:#F2857A; --bad-soft:#40201C;
     --struct:#6B797C; --cab:#232C2E; --warn-soft:#3A2F12; --warn:#E9C46A; --field:#738285;
     color-scheme:dark;
@@ -224,6 +226,46 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* 比較表：各件不一樣的列加底色 */
 .cmp tr.diff td{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
 
+/* 收藏庫：預算圓餅圖 */
+.budget{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:center;margin-bottom:14px;padding:16px}
+.bud-pie{position:relative;width:184px;height:184px}
+.pie{display:block;width:100%;height:100%}
+.pie-s{fill:none;stroke-width:9}
+.pie-s.c1{stroke:var(--c1)} .pie-s.c2{stroke:var(--c2)} .pie-s.c3{stroke:var(--c3)} .pie-s.c4{stroke:var(--muted)} .pie-s.rest{stroke:var(--line)}
+.pie-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;pointer-events:none}
+.pie-mid small{font-size:12px;color:var(--muted)}
+.pie-mid b{font:600 17px var(--mono);letter-spacing:-.01em}
+.pie-mid.over small,.pie-mid.over b{color:var(--bad)}
+.bud-side{min-width:0;max-width:460px}
+.bud-total input{max-width:220px;font:500 16px var(--mono)}
+.bud-legend{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px 10px;align-items:center;font-size:14px}
+.bud-legend li{display:contents}
+.bud-legend .sw2{width:12px;height:12px;border-radius:3px}
+.sw2.c1{background:var(--c1)} .sw2.c2{background:var(--c2)} .sw2.c3{background:var(--c3)} .sw2.c4{background:var(--muted)}
+.sw2.rest{background:var(--line)} .sw2.over{background:var(--bad)}
+.bud-legend .amt{font:500 14px var(--mono);text-align:right;white-space:nowrap}
+.bud-legend .pct{font:500 12.5px var(--mono);color:var(--muted);text-align:right;min-width:40px}
+.bud-legend li.sum>*{border-top:1px solid var(--line);padding-top:7px}
+.bud-legend li.sum .sw2{border-top:0;padding-top:0;margin-top:7px}
+.bud-legend li.over .nm,.bud-legend li.over .amt,.bud-legend li.over .pct{color:var(--bad);font-weight:600}
+@media (max-width:640px){
+  .budget{grid-template-columns:minmax(0,1fr);padding:14px}
+  .bud-pie{width:168px;height:168px;margin:0 auto}
+  .bud-total input{max-width:none}
+}
+/* 收藏庫：類別、確定要 */
+.lib .chips+.chips{margin-top:8px}
+.lcard.want{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.wantrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.wantrow .check{margin-top:0;font-weight:500}
+.lbody>.wantrow{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.lbody>.wantrow+.row{margin-top:0}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--field);border-radius:8px;overflow:hidden;background:var(--surface)}
+.qty button{border:0;background:none;width:32px;height:32px;font-size:16px;line-height:1}
+.qty span{min-width:36px;padding:0 2px;text-align:center;font:500 14px var(--mono);white-space:nowrap}
+.wantrow .sub{font:500 13px var(--mono);color:var(--muted)}
+.wantrow .sub.warnt{font-family:var(--sans);color:var(--warn)}
+
 /* 立面圖 */
 .wall{fill:var(--struct)} .room{fill:var(--paper)} .floor{stroke:var(--ink);stroke-width:1.2}
 .hatch-bg{fill:var(--paper)} .hatch-ln{stroke:var(--muted);stroke-width:.55}
@@ -344,6 +386,7 @@ body.full .hint,body.full #addDecor{display:none}
   .fld .swc{width:48px;height:44px;min-height:44px}
   .seg button{min-height:44px;padding:6px 16px}
   .slot-head{min-height:44px}
+  .qty button{width:44px;height:44px}
   .check{min-height:44px} .check input{width:24px;height:24px}
   .fld input,.fld select,.fld textarea,.inline input{min-height:44px;font-size:16px}
   .fld input[type=number]{font-size:16px}
@@ -436,9 +479,18 @@ body.full .hint,body.full #addDecor{display:none}
     <div class="lib-head">
       <button class="btn" id="libBack" type="button">← 回到立面圖</button>
       <h2 id="libTitle" tabindex="-1">待購買評估家具擺飾收藏庫</h2>
-      <button class="btn primary" id="libAdd" type="button">＋ 新增家具擺飾</button>
+      <button class="btn primary" id="libAdd" type="button">＋ 新增收藏</button>
     </div>
-    <div class="chips" id="libCats" aria-label="類別"></div>
+    <section class="card budget" id="libBudget" aria-label="預算">
+      <div class="bud-pie" id="budPie"></div>
+      <div class="bud-side">
+        <label class="fld bud-total"><span>預算總額（元）</span><input id="lib-budget" type="number" inputmode="numeric" min="0" step="1000" placeholder="例如 300000"></label>
+        <div id="budLegend"></div>
+        <p class="small-note" id="budNote" role="status"></p>
+      </div>
+    </section>
+    <div class="chips" id="libTops" aria-label="類別"></div>
+    <div class="chips" id="libCats" aria-label="分類" hidden></div>
     <div id="libTools"></div>
     <div id="libForm"></div>
     <div class="libnote" id="libNote" role="status" hidden></div>
@@ -1439,12 +1491,24 @@ $('#addDecor').addEventListener('click', ()=>{
 });
 
 /* ---------- 待購買評估家具擺飾收藏庫（獨立畫面） ---------- */
-const L={cat:'all',mode:'cards',tools:false,adding:false,form:null,note:''};
+// 三個固定的類別；每個類別底下可以自己建分類（資料列 categories/<id>，top 記它屬於哪個類別）。
+// 預算總額存在 settings/budget；每一件的「確定要」和數量存在它自己那一列（want、qty）。
+const TOPS=[['furniture','家具'],['appliance','家電'],['decor','家飾']];
+const TOP_NAME=Object.fromEntries(TOPS);
+const okTop = t => TOP_NAME[t] ? t : '';
+const L={top:'all',cat:'all',mode:'cards',tools:false,adding:false,form:null,note:''};
 const catsAll = () => Object.entries(S.data.categories||{}).filter(e=>e[1] && typeof e[1]==='object').sort((a,b)=>n(a[1].ts)-n(b[1].ts));
 const catOf = id => (id && S.data.categories && S.data.categories[id] && typeof S.data.categories[id]==='object') ? S.data.categories[id] : null;
 const specsOf = c => (c && Array.isArray(c.specs)) ? c.specs.filter(x=>x && x.id) : [];
+const catsIn = top => catsAll().filter(e=>okTop(e[1].top)===top);
+// 一件東西屬於哪個類別：有分類就跟著分類走，沒有分類才看它自己記的；都沒有就是「未歸類」（回傳空字串）
+const topOf = f => { const c=catOf(f.cat); return (c && okTop(c.top)) || okTop(f.top); };
+const topKey = () => L.top==='none' ? '' : L.top;
+const placeText = f => { const c=catOf(f.cat), t=topOf(f); return (t?TOP_NAME[t]:'未歸類')+(c?' › '+(c.name||'未命名分類'):''); };
 function libItems(){
-  const all=furnAll();
+  let all=furnAll();
+  if (L.top==='all') return all;
+  all=all.filter(e=>topOf(e[1])===topKey());
   if (L.cat==='all') return all;
   if (L.cat==='none') return all.filter(e=>!catOf(e[1].cat));
   return all.filter(e=>e[1].cat===L.cat);
@@ -1472,41 +1536,130 @@ function go(screen, then){
 }
 window.addEventListener('hashchange', applyScreen);
 
-function renderLib(){ renderLibCats(); renderLibTools(); renderLibForm(); renderLibBody(); }
+/* 預算：勾選「確定要」的東西，單價 × 數量算進圓餅圖 */
+const money = v => 'NT$ '+Math.round(v).toLocaleString('zh-TW');
+const budgetTotal = () => { const b=S.data.settings && S.data.settings.budget, x=b ? Number(b.total) : NaN; return Number.isFinite(x) && x>0 ? x : 0; };
+const qtyOf = f => { const q=Math.floor(Number(f.qty)); return q>=1 ? Math.min(q,999) : 1; };
+const costOf = f => f.want && hasPrice(f) ? Number(f.price)*qtyOf(f) : 0;
+function budgetStats(){
+  const by={furniture:0,appliance:0,decor:0,'':0}; let count=0, noPrice=0;
+  for (const [,f] of furnAll()){ if (!f.want) continue; count++; if (!hasPrice(f)) noPrice++; by[topOf(f)]+=costOf(f); }
+  return {by,count,noPrice,spent:by.furniture+by.appliance+by.decor+by[''],total:budgetTotal()};
+}
+function renderBudget(){
+  const st=budgetStats(), B=st.total, over=B>0 && st.spent>B, left=Math.max(0,B-st.spent);
+  const parts=TOPS.map(([k,name],i)=>({name,v:st.by[k],cls:'c'+(i+1)}));
+  if (st.by['']>0) parts.push({name:'未歸類',v:st.by[''],cls:'c4'});
+  // 一整圈代表的金額：有預算而且沒超支時是預算總額，否則是已勾選的合計
+  const whole=(B>0 && !over) ? B : st.spent;
+  const slices=parts.filter(p=>p.v>0);
+  if (whole<=0 || (B>0 && !over && left>0)) slices.push({name:'剩餘預算',v:whole>0?left:1,cls:'rest'});
+  const base=whole>0 ? whole : 1, gap=slices.length>1 ? 0.7 : 0;
+  const svg=s('svg',{class:'pie',viewBox:'0 0 42 42',role:'img',
+    'aria-label':'預算圓餅圖：'+parts.map(p=>p.name+' '+money(p.v)).join('、')+(B>0?(over?'、超出預算 '+money(st.spent-B):'、剩餘 '+money(left)):'')});
+  let acc=0;
+  for (const p of slices){
+    const pct=p.v/base*100, len=Math.max(pct-gap, Math.min(pct,0.5));
+    svg.append(s('circle',{class:'pie-s '+p.cls,cx:21,cy:21,r:15.9155,'stroke-dasharray':len+' '+(100-len),'stroke-dashoffset':125-acc}));
+    acc+=pct;
+  }
+  const num=v=>Math.round(v).toLocaleString('zh-TW');
+  const mid=over ? ['超出預算（元）',num(st.spent-B)] : B>0 ? ['剩餘（元）',num(left)] : ['已勾選合計（元）',num(st.spent)];
+  $('#budPie').replaceChildren(svg, h('div',{class:'pie-mid'+(over?' over':'')}, h('small',{text:mid[0]}), h('b',{text:mid[1]})));
+  // 圖例：每一塊的名稱、金額、佔預算（沒設預算時是佔已勾選合計）的比例
+  const pctOf=v=>{ const d=B>0 ? B : st.spent; return d>0 ? Math.round(v/d*100)+'%' : '—'; };
+  const row=(cls,name,v,extra)=>h('li',{class:extra||null}, h('span',{class:'sw2 '+cls}), h('span',{class:'nm',text:name}), h('span',{class:'amt',text:money(v)}), h('span',{class:'pct',text:pctOf(v)}));
+  const rows=parts.map(p=>row(p.cls,p.name,p.v));
+  if (B>0) rows.push(over ? row('over','超出預算',st.spent-B,'sum over') : row('rest','剩餘預算',left,'sum'));
+  $('#budLegend').replaceChildren(h('ul',{class:'bud-legend'}, ...rows));
+  const inp=$('#lib-budget'); if (document.activeElement!==inp) inp.value=B>0 ? String(B) : '';
+  const note=[st.count ? '已勾選 '+st.count+' 件，合計 '+money(st.spent)+'。' : '在下面的清單勾選「確定要」，金額就會算進來。'];
+  if (st.noPrice) note.push('其中 '+st.noPrice+' 件還沒填價格，沒有算進去。');
+  if (!B) note.push('填入預算總額，就能看到還剩多少。');
+  $('#budNote').textContent=note.join('');
+}
+function setWant(id, on){
+  const f=S.data.furniture && S.data.furniture[id]; if (!f) return;
+  f.want=!!on; if (on) f.qty=qtyOf(f);
+  save('furniture/'+id); refreshItem(id);
+}
+function setQty(id, q){
+  const f=S.data.furniture && S.data.furniture[id]; if (!f) return;
+  f.qty=Math.min(999,Math.max(1,Math.round(q)||1));
+  save('furniture/'+id); refreshItem(id);
+}
+// 只重畫改到的那一張卡片和預算，不整頁重排
+function refreshItem(id){
+  renderBudget();
+  const f=S.data.furniture && S.data.furniture[id];
+  const old=L.mode==='cards' && [...document.querySelectorAll('#libBody .lcard')].find(q=>q.dataset.card===id);
+  if (f && old) keepFocus($('#libBody'), ()=>old.replaceWith(libCard(id,f))); else renderLibBody();
+}
+function wantRow(id, f){
+  const row=h('div',{class:'wantrow'}, h('label',{class:'check'},
+    h('input',{type:'checkbox','data-k':'want-'+id,checked:!!f.want,onchange:e=>setWant(id,e.target.checked)}), h('span',{text:'確定要'})));
+  if (!f.want) return row;
+  const q=qtyOf(f);
+  row.append(h('span',{class:'qty',role:'group','aria-label':'數量'},
+    h('button',{type:'button','data-k':'qm-'+id,'aria-label':'數量減一',disabled:q<=1,text:'−',onclick:()=>setQty(id,q-1)}),
+    h('span',{text:'× '+q}),
+    h('button',{type:'button','data-k':'qp-'+id,'aria-label':'數量加一',disabled:q>=999,text:'＋',onclick:()=>setQty(id,q+1)})));
+  const sub=hasPrice(f) ? (q>1 ? '小計 '+money(costOf(f)) : '') : '還沒填價格，沒算進預算';
+  if (sub) row.append(h('span',{class:'sub'+(hasPrice(f)?'':' warnt'),text:sub}));
+  return row;
+}
+
+function renderLib(){ renderBudget(); renderLibCats(); renderLibTools(); renderLibForm(); renderLibBody(); }
 function renderLibCats(){
-  const all=furnAll(), cats=catsAll(), none=all.filter(e=>!catOf(e[1].cat)).length;
-  if (L.cat!=='all' && L.cat!=='none' && !catOf(L.cat)) L.cat='all';
-  if (L.cat==='none' && !none) L.cat='all';
-  const chip=(id,label,count)=>h('button',{class:'chip',type:'button','data-k':id,'aria-pressed':String(L.cat===id),text:label+'（'+count+'）',
-    onclick:()=>{ L.cat=id; L.tools=false; L.note=''; renderLib(); }});
-  const kids=[chip('all','全部',all.length)];
-  for (const [id,c] of cats) kids.push(chip(id,c.name||'未命名類別',all.filter(e=>e[1].cat===id).length));
-  if (none && cats.length) kids.push(chip('none','未分類',none));
-  kids.push(h('button',{class:'chip add',type:'button',text:'＋ 新增類別',onclick:()=>{ L.adding=true; renderLibTools(); const i=$('#lib-newcat'); if (i) i.focus(); }}));
-  keepFocus($('#libCats'), ()=>$('#libCats').replaceChildren(...kids));
+  const all=furnAll(), noneN=all.filter(e=>!topOf(e[1])).length, hasNone=noneN>0 || catsIn('').length>0;
+  if (L.top!=='all' && L.top!=='none' && !TOP_NAME[L.top]) L.top='all';
+  if (L.top==='none' && !hasNone) L.top='all';
+  const tchip=(id,label,count)=>h('button',{class:'chip',type:'button','data-k':id,'aria-pressed':String(L.top===id),text:label+'（'+count+'）',
+    onclick:()=>{ L.top=id; L.cat='all'; L.tools=false; L.adding=false; L.note=''; renderLib(); }});
+  const tops=[tchip('all','全部',all.length), ...TOPS.map(([k,name])=>tchip(k,name,all.filter(e=>topOf(e[1])===k).length))];
+  if (hasNone) tops.push(tchip('none','未歸類',noneN));
+  keepFocus($('#libTops'), ()=>$('#libTops').replaceChildren(...tops));
+  // 第二排：這個類別底下自己建的分類
+  const box=$('#libCats');
+  if (L.top==='all'){ L.cat='all'; box.hidden=true; box.replaceChildren(); return; }
+  const tk=topKey(), inTop=all.filter(e=>topOf(e[1])===tk), cats=catsIn(tk), loose=inTop.filter(e=>!catOf(e[1].cat)).length;
+  if (L.cat!=='all' && L.cat!=='none' && !cats.some(e=>e[0]===L.cat)) L.cat='all';
+  if (L.cat==='none' && !(loose && cats.length)) L.cat='all';
+  const chip=(id,label,count)=>h('button',{class:'chip sub',type:'button','data-k':id,'aria-pressed':String(L.cat===id),text:label+'（'+count+'）',
+    onclick:()=>{ L.cat=id; L.tools=false; L.adding=false; L.note=''; renderLib(); }});
+  const kids=[chip('all','全部'+(tk?TOP_NAME[tk]:'未歸類'),inTop.length)];
+  for (const [id,c] of cats) kids.push(chip(id,c.name||'未命名分類',inTop.filter(e=>e[1].cat===id).length));
+  if (loose && cats.length) kids.push(chip('none','未分類',loose));
+  if (tk) kids.push(h('button',{class:'chip add',type:'button','data-k':'add',text:'＋ 新增分類',onclick:()=>{ L.adding=true; L.tools=false; renderLibTools(); const i=$('#lib-newcat'); if (i) i.focus(); }}));
+  box.hidden=false;
+  keepFocus(box, ()=>box.replaceChildren(...kids));
 }
 function renderLibTools(){
-  const box=$('#libTools'), kids=[];
-  if (L.adding){
-    const inp=h('input',{id:'lib-newcat',type:'text',maxlength:'20',placeholder:'類別名稱，例如：檯燈、椅子','aria-label':'新類別的名稱'});
+  const box=$('#libTools'), kids=[], tk=topKey();
+  if (L.adding && TOP_NAME[tk]){
+    const inp=h('input',{id:'lib-newcat',type:'text',maxlength:'20',placeholder:'分類名稱，例如：檯燈、椅子','aria-label':'新分類的名稱'});
     const add=()=>{
       const name=inp.value.trim(); if (!name){ inp.focus(); return; }
       const id=uid('c'); if (!S.data.categories) S.data.categories={};
-      S.data.categories[id]={name,specs:[],ts:Date.now()}; save('categories/'+id);
+      S.data.categories[id]={name,top:tk,specs:[],ts:Date.now()}; save('categories/'+id);
       L.adding=false; L.cat=id; L.tools=true; renderLib();
     };
     inp.addEventListener('keydown',e=>{ if (e.key==='Enter'){ e.preventDefault(); add(); } });
-    kids.push(h('div',{class:'card libtool'}, h('h3',{text:'新增類別'}),
+    kids.push(h('div',{class:'card libtool'}, h('h3',{text:'在「'+TOP_NAME[tk]+'」新增分類'}),
       h('div',{class:'inline'}, inp, h('button',{class:'btn primary',type:'button',text:'新增',onclick:add}),
         h('button',{class:'btn',type:'button',text:'取消',onclick:()=>{ L.adding=false; renderLibTools(); }}))));
   }
   const cid=L.cat, c=catOf(cid);
   if (c && !L.tools) kids.push(h('div',{class:'row',style:'margin-top:0'},
-    h('button',{class:'btn small',type:'button',text:'管理「'+(c.name||'未命名類別')+'」：改名、規格項目',onclick:()=>{ L.tools=true; renderLibTools(); }})));
+    h('button',{class:'btn small',type:'button',text:'管理「'+(c.name||'未命名分類')+'」：改名、規格項目',onclick:()=>{ L.tools=true; L.adding=false; renderLibTools(); }})));
   if (c && L.tools){
     const saveCat=()=>save('categories/'+cid);
-    const nameIn=h('input',{type:'text',maxlength:'20',value:c.name||'','aria-label':'類別名稱',
+    const nameIn=h('input',{type:'text',maxlength:'20',value:c.name||'','aria-label':'分類名稱',
       oninput:e=>{ c.name=e.target.value.trim(); saveCat(); }, onchange:()=>{ renderLibCats(); renderLibBody(); }});
+    // 把整個分類（連同裡面的東西）搬到另一個類別
+    const topSel=h('select',{id:'lib-cattop',onchange:e=>{ const t=okTop(e.target.value); if (!t) return; c.top=t; saveCat(); L.top=t; L.cat=cid; renderLib(); }},
+      okTop(c.top)?null:h('option',{value:'',text:'請選擇'}), ...TOPS.map(([k,name])=>h('option',{value:k,text:name})));
+    topSel.value=okTop(c.top);
     const rows=specsOf(c).map(sp=>h('div',{class:'inline'},
       h('input',{type:'text',maxlength:'20',value:sp.name||'','aria-label':'規格項目名稱',
         oninput:e=>{ sp.name=e.target.value.trim(); saveCat(); }, onchange:()=>{ renderLibBody(); if (L.form) renderLibForm(); }}),
@@ -1524,22 +1677,23 @@ function renderLibTools(){
     };
     newIn.addEventListener('keydown',e=>{ if (e.key==='Enter'){ e.preventDefault(); addSpec(); } });
     kids.push(h('div',{class:'card libtool'},
-      h('h3',{text:'管理類別'}),
-      h('label',{class:'fld'}, h('span',{text:'類別名稱'}), nameIn),
-      h('div',{class:'fld',style:'margin-top:10px'}, h('span',{text:'規格項目（這個類別每一件都會有這些欄位，比較表會逐項對齊）'}),
+      h('h3',{text:'管理分類'}),
+      h('div',{class:'grid2',style:'margin-top:0'}, h('label',{class:'fld'}, h('span',{text:'分類名稱'}), nameIn), field('屬於哪個類別', topSel)),
+      h('div',{class:'fld',style:'margin-top:10px'}, h('span',{text:'規格項目（這個分類每一件都會有這些欄位，比較表會逐項對齊）'}),
         h('div',{class:'speclist'}, ...rows, h('div',{class:'inline'}, newIn, h('button',{class:'btn',type:'button',text:'＋ 加入規格項目',onclick:addSpec})))),
       h('div',{class:'row'},
         h('button',{class:'btn',type:'button',text:'完成',onclick:()=>{ L.tools=false; renderLib(); }}),
-        h('button',{class:'btn danger push',type:'button',text:'刪除這個類別',onclick:()=>{
-          const copy=clone(c), moved=[];
-          for (const [fid,f] of furnAll()) if (f.cat===cid){ f.cat=''; save('furniture/'+fid); moved.push(fid); }
+        h('button',{class:'btn danger push',type:'button',text:'刪除這個分類',onclick:()=>{
+          const copy=clone(c), moved=[], t=okTop(c.top);
+          // 裡面的東西留在原本的類別，只是變成未分類
+          for (const [fid,f] of furnAll()) if (f.cat===cid){ moved.push([fid,f.top]); f.cat=''; f.top=t; save('furniture/'+fid); }
           delete S.data.categories[cid]; save('categories/'+cid);
           L.cat='all'; L.tools=false; L.note=''; renderLib();
-          toast('已刪除類別「'+(copy.name||'')+'」，裡面的東西改放到未分類。', ()=>{
+          toast('已刪除分類「'+(copy.name||'')+'」，裡面的東西改放到未分類。', ()=>{
             if (!S.data.categories) S.data.categories={};
             S.data.categories[cid]=copy; save('categories/'+cid);
-            for (const fid of moved){ const f=S.data.furniture && S.data.furniture[fid]; if (f){ f.cat=cid; save('furniture/'+fid); } }
-            L.cat=cid; renderLib();
+            for (const [fid,top] of moved){ const f=S.data.furniture && S.data.furniture[fid]; if (f){ f.cat=cid; if (top===undefined) delete f.top; else f.top=top; save('furniture/'+fid); } }
+            L.top=okTop(copy.top)||'none'; L.cat=cid; renderLib();
           });
         }}))));
   }
@@ -1550,9 +1704,9 @@ function openLibForm(id){
   if (L.form && L.form.fileUrl) URL.revokeObjectURL(L.form.fileUrl);
   const str=v=>(v===''||v==null)?'':String(v), dim=v=>n(v)>0?String(v):'';
   L.form = f
-    ? {id,cat:catOf(f.cat)?f.cat:'',name:f.name||'',price:hasPrice(f)?str(f.price):'',shop:f.shop||'',url:f.url||'',w:dim(f.w),d:dim(f.d),h:dim(f.h),
+    ? {id,top:topOf(f),cat:catOf(f.cat)?f.cat:'',name:f.name||'',price:hasPrice(f)?str(f.price):'',shop:f.shop||'',url:f.url||'',w:dim(f.w),d:dim(f.d),h:dim(f.h),
        color:okColor(f.color),note:f.note||'',photo:f.photo||'',thumb:f.thumb||'',file:null,fileUrl:'',specs:Object.assign({},f.specs||{}),msg:'',err:false}
-    : {id:null,cat:catOf(L.cat)?L.cat:'',name:'',price:'',shop:'',url:'',w:'',d:'',h:'',color:'',note:'',photo:'',thumb:'',file:null,fileUrl:'',specs:{},msg:'',err:false};
+    : {id:null,top:okTop(L.top),cat:catOf(L.cat)?L.cat:'',name:'',price:'',shop:'',url:'',w:'',d:'',h:'',color:'',note:'',photo:'',thumb:'',file:null,fileUrl:'',specs:{},msg:'',err:false};
   L.note=''; renderLibForm(); renderLibBody();
   $('#libForm').scrollIntoView({block:'start',behavior:'smooth'});
   const i=$('#lf-name'); if (i) i.focus({preventScroll:true});
@@ -1566,8 +1720,13 @@ function drawLibForm(){
   const numAttrs={type:'number',inputmode:'decimal',min:'0',step:'0.5'};
   const nameIn=inp('name',{type:'text',maxlength:'60',placeholder:'例如：MUJI 橡木層架','aria-required':'true','aria-describedby':'lf-nameErr'});
   nameIn.addEventListener('input',()=>{ nameIn.classList.remove('invalid'); nameIn.removeAttribute('aria-invalid'); const e=$('#lf-nameErr'); if (e) e.hidden=true; });
-  const sel=h('select',{id:'lf-cat',onchange:e=>{ F.cat=e.target.value; renderLibForm(); }},
-    h('option',{value:'',text:'未分類'}), ...catsAll().map(([id,c])=>h('option',{value:id,text:c.name||'未命名類別'})));
+  // 類別（家具／家電／家飾）必選；分類只列出這個類別底下的
+  const topSel=h('select',{id:'lf-top','aria-required':'true','aria-describedby':'lf-topErr',onchange:e=>{
+      F.top=okTop(e.target.value); const c=catOf(F.cat); if (c && okTop(c.top)!==F.top) F.cat=''; renderLibForm(); }},
+    F.top?null:h('option',{value:'',text:'請選擇'}), ...TOPS.map(([k,name])=>h('option',{value:k,text:name})));
+  topSel.value=F.top;
+  const sel=h('select',{id:'lf-cat',disabled:!F.top,onchange:e=>{ F.cat=e.target.value; renderLibForm(); }},
+    h('option',{value:'',text:'未分類'}), ...(F.top?catsIn(F.top):[]).map(([id,c])=>h('option',{value:id,text:c.name||'未命名分類'})));
   sel.value=F.cat;
   const specs=specsOf(catOf(F.cat));
   const src=F.file ? (F.fileUrl||(F.fileUrl=URL.createObjectURL(F.file))) : (store.photoUrl(F.thumb)||store.photoUrl(F.photo));
@@ -1579,20 +1738,23 @@ function drawLibForm(){
       if (full && !im.dataset.fb){ im.dataset.fb='1'; im.src=full; } else im.remove(); }}),
     h('button',{class:'btn small',type:'button',text:'移除照片',onclick:()=>{ if (F.fileUrl) URL.revokeObjectURL(F.fileUrl); F.file=null; F.fileUrl=''; F.photo=''; F.thumb=''; renderLibForm(); }}));
   const kids=[
-    h('h3',{text:F.id?'編輯：'+(F.name||'未命名'):'新增家具擺飾'}),
-    h('div',{class:'grid2',style:'margin-top:0'}, field('類別', sel), h('div',{}, field('名稱', nameIn, true), h('p',{class:'ferr',id:'lf-nameErr',role:'alert',hidden:true}))),
-    h('div',{class:'grid2'}, field('價格（元）', inp('price',{type:'number',inputmode:'numeric',min:'0',step:'1'})), field('店家／品牌', inp('shop',{type:'text',maxlength:'40'}))),
-    h('div',{style:'margin-top:8px'}, field('商品連結', inp('url',{type:'url',inputmode:'url',placeholder:'https://'}))),
+    h('h3',{text:F.id?'編輯：'+(F.name||'未命名'):'新增收藏'}),
+    h('div',{class:'grid2',style:'margin-top:0'},
+      h('div',{}, field('類別', topSel, true), h('p',{class:'ferr',id:'lf-topErr',role:'alert',hidden:true})),
+      field('分類（可以不選）', sel)),
+    h('div',{style:'margin-top:8px'}, field('名稱', nameIn, true), h('p',{class:'ferr',id:'lf-nameErr',role:'alert',hidden:true})),
+    h('div',{class:'grid2'}, field('價格（元，單價）', inp('price',{type:'number',inputmode:'numeric',min:'0',step:'1'})), field('店家／品牌', inp('shop',{type:'text',maxlength:'40'}))),
+    h('div',{style:'margin-top:8px'}, field('網址', inp('url',{type:'url',inputmode:'url',placeholder:'https://'}))),
     h('div',{class:'grid4',style:'grid-template-columns:repeat(3,minmax(0,1fr))'},
       field('寬（公分）', inp('w',numAttrs)), field('深（公分）', inp('d',numAttrs)), field('高（公分）', inp('h',numAttrs))),
     h('p',{class:'small-note',style:'margin-top:4px',text:'尺寸可以先不填；填了寬和高才能放到立面圖上比對。'})
   ];
   if (specs.length) kids.push(h('div',{class:'grid2'}, ...specs.map(sp=>field(sp.name||'規格',
     h('input',{type:'text',maxlength:'60',value:F.specs[sp.id]||'',oninput:e=>{ F.specs[sp.id]=e.target.value; }})))));
-  else if (catOf(F.cat)) kids.push(h('p',{class:'small-note',text:'這個類別還沒有設定規格項目。到上方「管理類別」加入後，這裡就會多出對應的欄位。'}));
+  else if (catOf(F.cat)) kids.push(h('p',{class:'small-note',text:'這個分類還沒有設定規格項目。到上方「管理分類」加入後，這裡就會多出對應的欄位。'}));
   kids.push(
-    h('div',{class:'fld',style:'margin-top:8px'}, h('span',{text:'顏色（放到圖上時用這個顏色）'}), swatches(F.color, c=>{ F.color=c; renderLibForm(); })),
-    h('div',{style:'margin-top:8px'}, field('備註', h('textarea',{id:'lf-note',maxlength:'300',rows:'2',text:F.note||'',oninput:e=>{ F.note=e.target.value; }}))));
+    h('div',{style:'margin-top:8px'}, field('描述', h('textarea',{id:'lf-note',maxlength:'300',rows:'2',text:F.note||'',oninput:e=>{ F.note=e.target.value; }}))),
+    h('div',{class:'fld',style:'margin-top:8px'}, h('span',{text:'顏色（放到圖上時用這個顏色）'}), swatches(F.color, c=>{ F.color=c; renderLibForm(); })));
   if (store.remote) kids.push(h('div',{class:'fld',style:'margin-top:8px'}, h('span',{text:'圖片（一張）'}), file, prev));
   kids.push(
     h('div',{class:'row'},
@@ -1605,15 +1767,15 @@ function drawLibForm(){
 async function saveLibForm(btn){
   const F=L.form; if (!F) return;
   const say=(t,err)=>{ F.msg=t; F.err=!!err; const el=$('#lf-msg'); if (el){ el.textContent=t; el.classList.toggle('err',!!err); } };
-  const name=F.name.trim();
-  if (!name){
-    const e=$('#lf-nameErr'), i=$('#lf-name');
-    e.hidden=false; e.textContent='請填寫名稱，才能加入收藏庫。'; i.classList.add('invalid'); i.setAttribute('aria-invalid','true'); i.focus();
-    return;
-  }
+  const name=F.name.trim(), bad=(errId,inId,msg)=>{
+    const e=$(errId), i=$(inId); e.hidden=false; e.textContent=msg; i.classList.add('invalid'); i.setAttribute('aria-invalid','true'); return i; };
+  let first=null;
+  if (!okTop(F.top)) first=bad('#lf-topErr','#lf-top','請選擇家具、家電或家飾。');
+  if (!name){ const i=bad('#lf-nameErr','#lf-name','請填寫名稱，才能加入收藏庫。'); first=first||i; }
+  if (first){ first.focus(); return; }
   btn.disabled=true;
   const id=F.id||uid('f'); if (!S.data.furniture) S.data.furniture={};
-  const old=S.data.furniture[id];
+  let old=S.data.furniture[id];
   let photo=F.photo||'', thumb='', photoErr=false;
   if (F.file){
     say('圖片上傳中…');
@@ -1622,6 +1784,7 @@ async function saveLibForm(btn){
       photo=await store.uploadPhoto(await shrinkImage(F.file), base+'.jpg');
       try { thumb=await store.uploadPhoto(await shrinkImage(F.file,THUMB,0.8), base+'-s.jpg'); } catch(e){}   // 縮圖沒傳成功就用原圖
     } catch(e){ photoErr=true; photo=old ? old.photo||'' : ''; }
+    old=S.data.furniture && S.data.furniture[id];                    // 上傳期間別人可能改過（例如勾了確定要）
   }
   // 照片沒換：沿用現有的縮圖（以最新的資料為準，背景可能剛補做好）
   if (photo && old && old.photo===photo) thumb=old.thumb||'';
@@ -1629,18 +1792,21 @@ async function saveLibForm(btn){
   const dim=v=>{ const x=parseFloat(v); return x>0?r1(x):''; }, price=parseFloat(F.price);
   let url=F.url.trim(); if (url && !/^https?:\/\//i.test(url)) url='https://'+url; if (/\s/.test(url)) url='';
   const specs={}; for (const [k,v] of Object.entries(F.specs||{})){ const t=String(v||'').trim(); if (t) specs[k]=t; }
-  const rec={name,cat:catOf(F.cat)?F.cat:'',price:price>=0?price:'',shop:F.shop.trim(),url,w:dim(F.w),d:dim(F.d),h:dim(F.h),
-             color:okColor(F.color),note:F.note.trim(),photo,thumb,specs,ts:old?old.ts:Date.now()};
+  const cat=catOf(F.cat) && okTop(catOf(F.cat).top)===F.top ? F.cat : '';
+  // 「確定要」和數量不在這張表單裡，沿用目前的值
+  const rec={name,top:F.top,cat,price:price>=0?price:'',shop:F.shop.trim(),url,w:dim(F.w),d:dim(F.d),h:dim(F.h),
+             color:okColor(F.color),note:F.note.trim(),photo,thumb,specs,want:!!(old && old.want),qty:old?qtyOf(old):1,ts:old?old.ts:Date.now()};
+  if (!S.data.furniture) S.data.furniture={};
   S.data.furniture[id]=rec; save('furniture/'+id); syncPlaced(id,old,rec);
   if (F.fileUrl) URL.revokeObjectURL(F.fileUrl);
   L.form=null;
-  if (L.cat!=='all' && L.cat!==(rec.cat||'none')) L.cat=rec.cat||'none';
+  if (!libItems().some(e=>e[0]===id)){ L.top=F.top; L.cat='all'; }      // 存完切到看得到它的地方
   L.note=photoErr ? '「'+name+'」已儲存，但圖片沒有上傳成功。' : '「'+name+'」已'+(old?'更新':'加入收藏庫')+'。';
   renderLib();
 }
 function libActions(id, f){
   return h('div',{class:'row'},
-    h('button',{class:'btn small',type:'button',text:'編輯',onclick:()=>openLibForm(id)}),
+    h('button',{class:'btn small',type:'button','data-k':'ed-'+id,text:'編輯',onclick:()=>openLibForm(id)}),
     h('button',{class:'btn small',type:'button',disabled:!hasDims(f),title:hasDims(f)?null:'要先填寬和高才能放到圖上',text:'放到圖上',
       onclick:()=>go('main',()=>placeItem(specOf(id,f)))}));
 }
@@ -1656,7 +1822,7 @@ function deleteLibItem(id){
     S.data.furniture[id]=copy; save('furniture/'+id); renderLib();
   }, ()=>{ store.removePhoto(copy.photo, copy.thumb); });
 }
-function libLink(f){ return /^https?:\/\//i.test(f.url||'') ? h('a',{href:f.url,target:'_blank',rel:'noopener noreferrer',text:'開啟商品頁'}) : null; }
+function libLink(f){ return /^https?:\/\//i.test(f.url||'') ? h('a',{href:f.url,target:'_blank',rel:'noopener noreferrer',text:'開啟網址'}) : null; }
 function libCard(id, f){
   const c=catOf(f.cat), full=store.photoUrl(f.photo);
   const img=photoImg(f,'lphoto',im=>(im.closest('a')||im).replaceWith(h('div',{class:'lphoto ph',text:'圖片載入失敗'})));
@@ -1667,15 +1833,16 @@ function libCard(id, f){
   add('尺寸', sizeText(f)); add('店家', f.shop);
   for (const sp of specsOf(c)) add(sp.name||'規格', f.specs && f.specs[sp.id]);
   const link=libLink(f);
-  return h('article',{class:'lcard'},
+  return h('article',{class:'lcard'+(f.want?' want':''),'data-card':id},
     pic,
     h('div',{class:'lbody'},
-      h('div',{class:'lcat',text:c?(c.name||'未命名類別'):'未分類'}),
+      h('div',{class:'lcat',text:placeText(f)}),
       h('h3',{}, okColor(f.color)?h('span',{class:'dot',style:'--c:'+okColor(f.color)}):null, h('span',{text:f.name||'未命名'})),
       priceText(f)?h('div',{class:'lprice',text:priceText(f)}):null,
       dl.childNodes.length?dl:null,
       f.note?h('p',{class:'lnote',text:f.note}):null,
       link?h('p',{class:'lnote'}, link):null,
+      wantRow(id,f),
       libActions(id,f)));
 }
 function libTable(list, c){
@@ -1696,36 +1863,41 @@ function libTable(list, c){
   const body=[
     tr('圖片',(id,f)=>photoImg(f,'thumb big')||''),
     tr('名稱',(id,f)=>h('span',{class:'cname'}, okColor(f.color)?h('span',{class:'dot',style:'--c:'+okColor(f.color)}):null, f.name||'未命名'),'hd'),
+    tr('確定要',(id,f)=>wantRow(id,f),'wantcell'),
     tr('價格',(id,f)=>hasPrice(f)?h('span',{class:'num'+(low!==null && Number(f.price)===low?' min':''),text:priceText(f)+(low!==null && Number(f.price)===low?'（最低）':'')}):'',null,true),
     tr('店家／品牌',(id,f)=>f.shop,null,true),
     tr('寬',(id,f)=>num(f.w),null,true), tr('深',(id,f)=>num(f.d),null,true), tr('高',(id,f)=>num(f.h),null,true)
   ];
   if (c) for (const sp of specsOf(c)) body.push(tr(sp.name||'規格',(id,f)=>f.specs && f.specs[sp.id],null,true));
-  else body.push(tr('類別',(id,f)=>{ const k=catOf(f.cat); return k?(k.name||'未命名類別'):'未分類'; },null,true));
-  body.push(tr('備註',(id,f)=>f.note), tr('連結',(id,f)=>libLink(f)||''), tr('',(id,f)=>libActions(id,f),'act'));
+  else body.push(tr('分類',(id,f)=>placeText(f),null,true));
+  body.push(tr('描述',(id,f)=>f.note), tr('網址',(id,f)=>libLink(f)||''), tr('',(id,f)=>libActions(id,f),'act'));
   return h('div',{class:'cmpwrap'}, h('table',{class:'cmp'}, h('tbody',{}, ...body)));
 }
-function renderLibBody(){
-  const box=$('#libBody'), list=libItems(), c=catOf(L.cat);
+function renderLibBody(){ keepFocus($('#libBody'), drawLibBody); }
+function drawLibBody(){
+  const box=$('#libBody'), list=libItems(), c=L.top==='all' ? null : catOf(L.cat), tk=topKey();
   $('#libModeCards').setAttribute('aria-pressed',String(L.mode==='cards'));
   $('#libModeTable').setAttribute('aria-pressed',String(L.mode==='table'));
-  $('#libCount').textContent=(L.cat==='all'?'全部':L.cat==='none'?'未分類':((c && c.name)||'未命名類別'))+'：'+list.length+' 件';
+  const where=L.top==='all' ? '全部' : (tk?TOP_NAME[tk]:'未歸類')+(L.cat==='all' ? '' : ' › '+(L.cat==='none' ? '未分類' : ((c && c.name)||'未命名分類')));
+  $('#libCount').textContent=where+'：'+list.length+' 件';
   const note=$('#libNote'); note.hidden=!L.note; note.textContent=L.note||'';
   if (!list.length){
-    box.replaceChildren(h('p',{class:'empty',text: furnAll().length ? '這個類別還沒有東西，按「＋ 新增家具擺飾」加入第一件。'
-      : '收藏庫還是空的。可以先按「＋ 新增類別」建立類別（例如檯燈、椅子），再按「＋ 新增家具擺飾」把看中的東西記下來。'}));
+    box.replaceChildren(h('p',{class:'empty',text: furnAll().length ? '這裡還沒有東西，按「＋ 新增收藏」加入第一件。'
+      : '收藏庫還是空的。按「＋ 新增收藏」把看中的東西記下來：先選家具、家電或家飾，想分得更細，可以在各個類別裡自己新增分類（例如檯燈、椅子）。'}));
     return;
   }
+  const kids=[];
+  if (L.top==='none') kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'這些是還沒選家具、家電或家飾的東西。按「編輯」選好類別，就會移到對應的地方。'}));
   if (L.mode==='table'){
-    const kids=[];
-    if (!c) kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'選一個類別再看比較表，會多出那個類別自訂的規格項目。'}));
+    if (!c) kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'選一個分類再看比較表，同一個分類的東西會逐項對齊，包含那個分類自訂的規格項目。'}));
     if (list.length>1) kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'有底色的列，表示這幾件在那一項不一樣。'}));
-    kids.push(libTable(list,c)); box.replaceChildren(...kids);
-  } else box.replaceChildren(h('div',{class:'libgrid'}, ...list.slice().sort((a,b)=>n(b[1].ts)-n(a[1].ts)).map(([id,f])=>libCard(id,f))));
+    kids.push(libTable(list,c));
+  } else kids.push(h('div',{class:'libgrid'}, ...list.slice().sort((a,b)=>n(b[1].ts)-n(a[1].ts)).map(([id,f])=>libCard(id,f))));
+  box.replaceChildren(...kids);
 }
 // 別人改了資料時更新畫面；正在輸入的區塊不重畫
 function renderLibRemote(){
-  renderLibCats(); renderLibBody();
+  renderBudget(); renderLibCats(); renderLibBody();
   if (!$('#libTools').contains(document.activeElement)) renderLibTools();
 }
 $('#openLib').addEventListener('click', ()=>go('lib'));
@@ -1733,6 +1905,12 @@ $('#libBack').addEventListener('click', ()=>go('main'));
 $('#libAdd').addEventListener('click', ()=>openLibForm(null));
 $('#libModeCards').addEventListener('click', ()=>{ L.mode='cards'; renderLibBody(); });
 $('#libModeTable').addEventListener('click', ()=>{ L.mode='table'; renderLibBody(); });
+$('#lib-budget').addEventListener('input', e=>{
+  const x=parseFloat(e.target.value);
+  if (!S.data.settings) S.data.settings={};
+  S.data.settings.budget={total:x>0 ? Math.round(x) : ''};
+  save('settings/budget'); renderBudget();
+});
 
 /* ---------- 工具列、分頁 ---------- */
 function setTab(t){
