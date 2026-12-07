@@ -9,6 +9,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ECEFEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111617" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="富紳活尺寸簿">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +20,7 @@
 :root{
   --bg:#ECEFEC; --surface:#FFFFFF; --paper:#FAFBF9; --ink:#1B2628; --muted:#5A696C; --line:#CBD3D1;
   --accent:#0B6B78; --accent-soft:#D8EBEE; --furn:#A85F06; --furn-soft:#F8E6C9;
-  --c1:#0B6B78; --c2:#C2780E; --c3:#8E6BC9;
+  --c1:#0B6B78; --c2:#C2780E; --c3:#8E6BC9; --track:#879391;
   --ok:#256F45; --ok-soft:#DDF0E4; --bad:#B5362A; --bad-soft:#F8DFDB;
   --struct:#39464A; --cab:#E9EEEC; --warn-soft:#FBEFD2; --warn:#7A5200; --field:#7C898B;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -29,7 +31,7 @@
   :root{
     --bg:#111617; --surface:#1A2122; --paper:#151B1C; --ink:#E5EBEA; --muted:#93A2A4; --line:#313D40;
     --accent:#5FC6D3; --accent-soft:#16383E; --furn:#E8A548; --furn-soft:#3D2E14;
-    --c1:#5FC6D3; --c2:#E8A548; --c3:#B79AE8;
+    --c1:#5FC6D3; --c2:#E8A548; --c3:#B79AE8; --track:#667477;
     --ok:#74C996; --ok-soft:#173424; --bad:#F2857A; --bad-soft:#40201C;
     --struct:#6B797C; --cab:#232C2E; --warn-soft:#3A2F12; --warn:#E9C46A; --field:#738285;
     color-scheme:dark;
@@ -42,6 +44,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::placeholder{color:var(--muted);opacity:1}
 
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
 .top h1{font-size:20px;font-weight:700;margin:0;letter-spacing:.02em}
@@ -99,6 +102,7 @@ button{cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:500}
 .btn.danger{color:var(--bad)} .btn.danger.arm{background:var(--bad);border-color:var(--bad);color:var(--surface)}
 .btn.small{min-height:32px;padding:4px 10px;font-size:13px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--accent)}
 
 .list{display:flex;flex-direction:column;gap:4px;margin-top:10px}
 .li{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px}
@@ -150,6 +154,8 @@ button{cursor:pointer}
 .lib-head h2{font-size:18px;margin:0;font-weight:700;flex:1;min-width:200px;text-wrap:balance}
 .lib-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px}
 .lib-bar .cnt{font-size:13.5px;color:var(--muted)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+.pick select{border:1px solid var(--field);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 8px;min-height:36px;font-size:14px}
 #libTools,#libForm{display:flex;flex-direction:column;gap:10px}
 #libTools:not(:empty),#libForm:not(:empty){margin-top:10px}
 .libtool h3,.libform h3{margin:0 0 8px;font-size:15px}
@@ -166,7 +172,10 @@ button{cursor:pointer}
 .lcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .lphoto{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg);display:block}
 .lphoto.ph{display:grid;place-items:center;color:var(--muted);font-size:13px}
-.lbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.lbody{padding:10px 12px 8px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.lctl{padding:0 12px 12px;min-width:0}
+.lctl>.wantbox{padding-top:8px;border-top:1px solid var(--line)}
+.lctl>.row{margin-top:8px}
 .lcat{font-size:12.5px;color:var(--muted)}
 .lbody h3{margin:0;font-size:16px;display:flex;gap:7px;align-items:center;overflow-wrap:anywhere}
 .lprice{font:600 17px var(--mono)}
@@ -174,7 +183,6 @@ button{cursor:pointer}
 .lspec dt{color:var(--muted)} .lspec dd{margin:0;overflow-wrap:anywhere}
 .lnote{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .lnote a,.cmp a{color:var(--accent)}
-.lbody>.row{margin-top:auto;padding-top:8px}
 .cmpwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .cmp{border-collapse:collapse;min-width:100%;font-size:14px}
 .cmp th,.cmp td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -191,7 +199,7 @@ button{cursor:pointer}
 .fcard .t b{overflow-wrap:anywhere}
 .fcard .sz{font:500 13px var(--mono);color:var(--muted)}
 .pill{font-size:12.5px;border-radius:999px;padding:1px 9px}
-.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.no{background:var(--bad-soft);color:var(--bad)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.no{background:var(--bad-soft);color:var(--bad)} .pill.want{background:var(--accent-soft);color:var(--accent)}
 .fcard p{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .fcard a{color:var(--accent)}
 .small-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
@@ -232,11 +240,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .cmp tr.diff td{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
 
 /* 收藏庫：預算圓餅圖 */
-.budget{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:center;margin-bottom:14px;padding:16px}
-.bud-pie{position:relative;width:184px;height:184px}
+.budget{margin-bottom:14px;padding:16px}
+.bud-toggle{display:none}
+.bud-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:center}
+.bud-pie{position:relative;width:184px;height:184px;grid-row:1 / span 2}
+.bud-pay{grid-column:2;min-width:0;max-width:460px}
+.bud-pay .small-note:first-child{margin-top:0}
+@media (min-width:980px){
+  .bud-body{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .bud-pie{grid-row:auto;align-self:center}
+  .bud-pay{grid-column:auto}
+  .bud-pay .paysum{margin-top:0;padding-top:0;border-top:0}
+}
 .pie{display:block;width:100%;height:100%}
 .pie-s{fill:none;stroke-width:9}
-.pie-s.c1{stroke:var(--c1)} .pie-s.c2{stroke:var(--c2)} .pie-s.c3{stroke:var(--c3)} .pie-s.c4{stroke:var(--muted)} .pie-s.rest{stroke:var(--line)}
+.pie-s.c1{stroke:var(--c1)} .pie-s.c2{stroke:var(--c2)} .pie-s.c3{stroke:var(--c3)} .pie-s.c4{stroke:var(--muted)} .pie-s.rest{stroke:var(--track)}
 .pie-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;pointer-events:none}
 .pie-mid small{font-size:12px;color:var(--muted)}
 .pie-mid b{font:600 17px var(--mono);letter-spacing:-.01em}
@@ -247,29 +265,52 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .bud-legend li{display:contents}
 .bud-legend .sw2{width:12px;height:12px;border-radius:3px}
 .sw2.c1{background:var(--c1)} .sw2.c2{background:var(--c2)} .sw2.c3{background:var(--c3)} .sw2.c4{background:var(--muted)}
-.sw2.rest{background:var(--line)} .sw2.over{background:var(--bad)}
+.sw2.rest{background:var(--track)} .sw2.over{background:var(--bad)}
 .bud-legend .amt{font:500 14px var(--mono);text-align:right;white-space:nowrap}
 .bud-legend .pct{font:500 12.5px var(--mono);color:var(--muted);text-align:right;min-width:40px}
 .bud-legend li.sum>*{border-top:1px solid var(--line);padding-top:7px}
 .bud-legend li.sum .sw2{border-top:0;padding-top:0;margin-top:7px}
 .bud-legend li.over .nm,.bud-legend li.over .amt,.bud-legend li.over .pct{color:var(--bad);font-weight:600}
 @media (max-width:640px){
-  .budget{grid-template-columns:minmax(0,1fr);padding:14px}
-  .bud-pie{width:168px;height:168px;margin:0 auto}
+  /* 手機：預算區預設收成一行摘要，點開才看圓餅圖 */
+  .budget{padding:0}
+  .bud-toggle{display:flex;width:100%;align-items:center;gap:6px 12px;flex-wrap:wrap;border:0;background:none;border-radius:10px;padding:10px 14px;min-height:52px;text-align:left}
+  .bud-toggle b{font:600 15px var(--mono)}
+  .bud-toggle b.over{color:var(--bad)}
+  .bud-toggle b.plain{font-family:var(--sans)}
+  .bud-toggle .sub{font-size:13.5px;color:var(--muted);margin-left:10px}
+  .bud-toggle .chev{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .bud-toggle .chev::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}
+  .bud-toggle[aria-expanded="true"] .chev::after{transform:rotate(-135deg);margin-bottom:-4px}
+  .bud-body{grid-template-columns:minmax(0,1fr);padding:4px 14px 14px}
+  .budget.shut .bud-body{display:none}
+  .bud-pie{grid-row:auto;width:168px;height:168px;margin:0 auto}
+  .bud-pay{grid-column:auto;max-width:none}
   .bud-total input{max-width:none}
+  /* 手機：卡片一欄，圖在左、資訊在右，操作放在下面整排 */
+  .lib .libgrid{grid-template-columns:minmax(0,1fr)}
+  .lcard{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:start}
+  .lcard>.lpic{padding:10px 0 0 10px}
+  .lcard>.lpic .lphoto{aspect-ratio:1;border-radius:8px}
+  .lcard.nopic{grid-template-columns:minmax(0,1fr)}
+  .lcard.nopic>.lpic{display:none}
+  .lcard>.lctl{grid-column:1 / -1}
+  .lctl .paybox{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
+}
+@media (max-width:360px){
+  .lctl .paybox{grid-template-columns:auto minmax(0,1fr)}
 }
 /* 收藏庫：類別、確定要 */
 .lib .chips+.chips{margin-top:8px}
 .lcard.want{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .wantrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .wantrow .check{margin-top:0;font-weight:500}
-.lbody>.wantbox{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-.lbody>.wantbox+.row{margin-top:4px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--field);border-radius:8px;overflow:hidden;background:var(--surface)}
 .qty button{border:0;background:none;width:32px;height:32px;font-size:16px;line-height:1}
 .qty span{min-width:36px;padding:0 2px;text-align:center;font:500 14px var(--mono);white-space:nowrap}
 .wantrow .sub{font:500 13px var(--mono);color:var(--muted)}
 .wantrow .sub.warnt{font-family:var(--sans);color:var(--warn)}
+.small-note.warnt{color:var(--warn);font-weight:500}
 /* 收藏庫：訂金、付款狀態 */
 .paybox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;margin-top:6px}
 .paybox label{font-size:12.5px;color:var(--muted);white-space:nowrap}
@@ -285,16 +326,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* 比較表的欄位窄、小螢幕的卡片也窄：標籤改放在欄位上方，選單的字才不會被切掉 */
 .wantcell .paybox{grid-template-columns:minmax(0,1fr);gap:3px}
 .wantcell .paybox select,.wantcell .paybox input{margin-bottom:4px}
-@media (max-width:360px){
-  .paybox{grid-template-columns:minmax(0,1fr);gap:3px}
-  .paybox select,.paybox input{margin-bottom:4px}
-}
 /* 預算區：已付／待付 */
 .paysum{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .payhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
 .payhead b{font-weight:500}
 .payhead span{font:500 12.5px var(--mono);color:var(--muted)}
-.paybar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:7px 0 8px}
+.paybar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:7px 0 8px}
 .paybar i{display:block;height:100%;background:var(--ok);border-radius:4px}
 .paynums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .paynums dt{font-size:12.5px;color:var(--muted)}
@@ -379,7 +416,7 @@ body.full .hint,body.full #addDecor{display:none}
   .stage{position:static}
   #svg.fit{max-height:none}
   .libgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .lbody{padding:8px 10px 10px}
+  .lbody{padding:8px 10px 8px} .lctl{padding:0 10px 10px}
   .lbody h3{font-size:15px}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* 頁首精簡成一行 */
@@ -416,14 +453,14 @@ body.full .hint,body.full #addDecor{display:none}
   .btn.small{padding:6px 12px;font-size:14px}
   .tab{min-height:44px;padding:10px 16px}
   .li{min-height:48px}
-  .sw{width:40px;height:40px}
+  .sw{width:44px;height:44px}
   .swm{min-height:44px;padding-right:14px} .swm .dot{width:24px;height:24px}
   .swatches{gap:8px}
   .fld .swc{width:48px;height:44px;min-height:44px}
   .seg button{min-height:44px;padding:6px 16px}
   .slot-head{min-height:44px}
   .qty button{width:44px;height:44px}
-  .paybox select,.paybox input{min-height:44px;font-size:16px}
+  .paybox select,.paybox input,.pick select{min-height:44px;font-size:16px}
   .check{min-height:44px} .check input{width:24px;height:24px}
   .fld input,.fld select,.fld textarea,.inline input{min-height:44px;font-size:16px}
   .fld input[type=number]{font-size:16px}
@@ -518,13 +555,18 @@ body.full .hint,body.full #addDecor{display:none}
       <h2 id="libTitle" tabindex="-1">待購買評估家具擺飾收藏庫</h2>
       <button class="btn primary" id="libAdd" type="button">＋ 新增收藏</button>
     </div>
-    <section class="card budget" id="libBudget" aria-label="預算">
-      <div class="bud-pie" id="budPie"></div>
-      <div class="bud-side">
-        <label class="fld bud-total"><span>預算總額（元）</span><input id="lib-budget" type="number" inputmode="numeric" min="0" step="1000" placeholder="例如 300000"></label>
-        <div id="budLegend"></div>
-        <div id="budPay" hidden></div>
-        <p class="small-note" id="budNote" role="status"></p>
+    <section class="card budget shut" id="libBudget" aria-label="預算">
+      <button class="bud-toggle" id="budToggle" type="button" aria-expanded="false" aria-controls="budBody"><span id="budSum"></span><span class="chev" id="budChev" aria-hidden="true">展開</span></button>
+      <div class="bud-body" id="budBody">
+        <div class="bud-pie" id="budPie"></div>
+        <div class="bud-side">
+          <label class="fld bud-total"><span>預算總額（元）</span><input id="lib-budget" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 300,000"></label>
+          <div id="budLegend"></div>
+        </div>
+        <div class="bud-pay">
+          <div id="budPay" hidden></div>
+          <p class="small-note" id="budNote" role="status"></p>
+        </div>
       </div>
     </section>
     <div class="chips" id="libTops" aria-label="類別"></div>
@@ -537,6 +579,8 @@ body.full .hint,body.full #addDecor{display:none}
         <button type="button" id="libModeCards" aria-pressed="true">卡片</button>
         <button type="button" id="libModeTable" aria-pressed="false">比較表</button>
       </div>
+      <label class="pick"><span>顯示</span><select id="libShow"><option value="all">全部</option><option value="want">確定要</option><option value="due">還沒付清</option></select></label>
+      <label class="pick" id="libSortWrap"><span>排序</span><select id="libSort"><option value="new">最新加入</option><option value="plow">價格低到高</option><option value="phigh">價格高到低</option></select></label>
       <span class="cnt" id="libCount"></span>
     </div>
     <div id="libBody"></div>
@@ -870,7 +914,7 @@ function nameLabel(id, name, x, y, below, W){
 }
 // 代號圓點；外面多一圈看不見的範圍，手指比較好點
 function badge(grp, x, y, tag){
-  grp.append(s('circle',{class:'bhit',cx:x,cy:y,r:Math.max(13,6*LAY.T)}));
+  grp.append(s('circle',{class:'bhit',cx:x,cy:y,r:Math.max(13,11*LAY.T)}));
   grp.append(s('circle',{class:'bdg',cx:x,cy:y,r:6*LAY.T}));
   grp.append(s('text',{class:'bdt',x,y,text:tag}));
 }
@@ -912,7 +956,7 @@ function drawItem(id, it){
     grp._lab=inside ? nameLabel(id,nm,bx,by+7*T,true,W) : nameLabel(id,nm,bx,by,false,W);
   } else if (it.kind==='mark'){
     const q=4.8*T;
-    grp.append(s('circle',{class:'bhit',cx,cy,r:Math.max(13,q)}));
+    grp.append(s('circle',{class:'bhit',cx,cy,r:Math.max(13,11*T,q)}));
     grp.append(s('rect',{class:'mk',x:cx-q,y:cy-q,width:2*q,height:2*q,rx:1.6*T}));
     grp.append(s('text',{class:'mkt',x:cx,y:cy,text:it.tag}));
     grp._lab=nameLabel(id,it.name||'',cx,cy,false,W);
@@ -943,8 +987,8 @@ function renderStage(){
   LAY.W=W; LAY.H=H; LAY.totals=!narrow;
   LAY.totalX=Math.min(-50,minX-16); LAY.below=Math.max(30,15-minY);
   const mL=narrow ? 13+Math.max(18,-minX) : 13-LAY.totalX, mR=Math.max(28,maxX-W+10), mB=narrow ? 8+Math.max(14,-minY) : 8+LAY.below;
-  const den=8.5*cw-11*(mL+mR);
-  LAY.T=Math.min(1.6,Math.max(1,den>0 ? 11*W/den : 1.6));
+  const den=8.5*cw-12*(mL+mR);
+  LAY.T=Math.min(1.7,Math.max(1,den>0 ? 12*W/den : 1.7));
   const T=LAY.T, ML=mL*T, MR=mR*T, MT=ext+12+6*T, MB=mB*T;
   svgEl.setAttribute('viewBox',[-ML,-MT,W+ML+MR,H+MT+MB].join(' '));
   svgEl.style.setProperty('--t',T);
@@ -1509,9 +1553,12 @@ function renderSaved(){
       const okN=computeSlots(v,sameFid(id)).filter(q=>orientations(f).some(o=>fits(q,o.w,n(f.h)).ok)).length;
       line.append(h('span',{class:'pill '+(okN?'ok':'no'),text:okN?'這面牆可放 '+okN+' 處':'這面牆放不下'}));
     }
+    if (f.want) line.append(h('span',{class:'pill want',text:'確定要'+(payOf(f)==='full' ? '・已付清' : payOf(f)==='deposit' ? '・已付訂金' : '')}));
     if (line.childNodes.length) body.append(line);
+    // 還沒填尺寸的，按了直接帶去補寬和高
     body.append(h('div',{class:'row',style:'margin-top:6px'},
-      h('button',{class:'btn small primary',type:'button',disabled:!hasDims(f),title:hasDims(f)?null:'要先填寬和高才能放到圖上',text:'放到圖上',onclick:()=>placeItem(specOf(id,f))}),
+      h('button',{class:'btn small'+(hasDims(f)?' primary':''),type:'button',text:hasDims(f)?'放到圖上':'先填尺寸',
+        onclick:()=>{ if (hasDims(f)) placeItem(specOf(id,f)); else go('lib',()=>openLibForm(id,true)); }}),
       hasDims(f)?h('button',{class:'btn small',type:'button',text:S.draft.id===id?'比對中':'比對空位',onclick:()=>{ loadDraft(id); $('#furnForm').scrollIntoView({block:'nearest',behavior:'smooth'}); }}):null,
       h('button',{class:'btn small',type:'button',text:'詳細／編輯',onclick:()=>{ go('lib',()=>openLibForm(id)); }})));
     kids.push(h('div',{class:'fcard'}, photoImg(f,'thumb'), body));
@@ -1538,7 +1585,8 @@ $('#addDecor').addEventListener('click', ()=>{
 const TOPS=[['furniture','家具'],['appliance','家電'],['decor','家飾']];
 const TOP_NAME=Object.fromEntries(TOPS);
 const okTop = t => TOP_NAME[t] ? t : '';
-const L={top:'all',cat:'all',mode:'cards',tools:false,adding:false,form:null,note:''};
+const L={top:'all',cat:'all',mode:'cards',show:'all',sort:'new',tools:false,adding:false,form:null,note:''};
+const SHOWS={all:'全部',want:'確定要',due:'還沒付清'};
 const catsAll = () => Object.entries(S.data.categories||{}).filter(e=>e[1] && typeof e[1]==='object').sort((a,b)=>n(a[1].ts)-n(b[1].ts));
 const catOf = id => (id && S.data.categories && S.data.categories[id] && typeof S.data.categories[id]==='object') ? S.data.categories[id] : null;
 const specsOf = c => (c && Array.isArray(c.specs)) ? c.specs.filter(x=>x && x.id) : [];
@@ -1549,11 +1597,14 @@ const topKey = () => L.top==='none' ? '' : L.top;
 const placeText = f => { const c=catOf(f.cat), t=topOf(f); return (t?TOP_NAME[t]:'未歸類')+(c?' › '+(c.name||'未命名分類'):''); };
 function libItems(){
   let all=furnAll();
-  if (L.top==='all') return all;
-  all=all.filter(e=>topOf(e[1])===topKey());
-  if (L.cat==='all') return all;
-  if (L.cat==='none') return all.filter(e=>!catOf(e[1].cat));
-  return all.filter(e=>e[1].cat===L.cat);
+  if (L.top!=='all'){
+    all=all.filter(e=>topOf(e[1])===topKey());
+    if (L.cat==='none') all=all.filter(e=>!catOf(e[1].cat));
+    else if (L.cat!=='all') all=all.filter(e=>e[1].cat===L.cat);
+  }
+  if (L.show==='want') all=all.filter(e=>e[1].want);
+  else if (L.show==='due') all=all.filter(e=>e[1].want && payOf(e[1])!=='full');
+  return all;
 }
 let afterScreen=null, prevScreen=null;
 function applyScreen(){
@@ -1580,6 +1631,14 @@ window.addEventListener('hashchange', applyScreen);
 
 /* 預算：勾選「確定要」的東西，單價 × 數量算進圓餅圖 */
 const money = v => 'NT$ '+Math.round(v).toLocaleString('zh-TW');
+// 金額輸入框：輸入時只留數字（全形轉半形），離開後顯示千分位
+const amountText = v => Number(v)>0 ? Math.round(Number(v)).toLocaleString('zh-TW') : '';
+function readAmount(inp){
+  const half=inp.value.replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)), clean=half.replace(/\D/g,'').slice(0,9);
+  if (clean!==inp.value) inp.value=clean;
+  const x=parseInt(clean,10); return x>0 ? x : '';
+}
+function amountFocus(inp){ const v=inp.value.replace(/\D/g,''); if (v!==inp.value) inp.value=v; }
 const budgetTotal = () => { const b=S.data.settings && S.data.settings.budget, x=b ? Number(b.total) : NaN; return Number.isFinite(x) && x>0 ? x : 0; };
 const qtyOf = f => { const q=Math.floor(Number(f.qty)); return q>=1 ? Math.min(q,999) : 1; };
 const costOf = f => f.want && hasPrice(f) ? Number(f.price)*qtyOf(f) : 0;
@@ -1628,13 +1687,13 @@ function renderBudget(){
   if (B>0) rows.push(over ? row('over','超出預算',st.spent-B,'sum over') : row('rest','剩餘預算',left,'sum'));
   $('#budLegend').replaceChildren(h('ul',{class:'bud-legend'}, ...rows));
   // 付款進度：勾了「確定要」的東西，已經付了多少、還要付多少
+  const allPay=st.paid+st.due, ratio=allPay>0 ? st.paid/allPay*100 : 0, pct=ratio>0 && ratio<1 ? 1 : Math.round(ratio);
   const payEl=$('#budPay'); payEl.hidden=!st.count;
   if (st.count){
-    const all=st.paid+st.due, ratio=all>0 ? st.paid/all*100 : 0, pct=ratio>0 && ratio<1 ? 1 : Math.round(ratio);
     const nNone=st.count-st.nFull-st.nDep, kinds=[];
     if (st.nFull) kinds.push('已付清 '+st.nFull+' 件'); if (st.nDep) kinds.push('已付訂金 '+st.nDep+' 件'); if (nNone) kinds.push('還沒付款 '+nNone+' 件');
     payEl.replaceChildren(h('div',{class:'paysum'},
-      h('div',{class:'payhead'}, h('b',{text:'付款進度'}), h('span',{text:all>0 ? '已付 '+pct+'%' : '—'})),
+      h('div',{class:'payhead'}, h('b',{text:'付款進度'}), h('span',{text:allPay>0 ? '已付 '+pct+'%' : '—'})),
       h('div',{class:'paybar',role:'progressbar','aria-label':'已付款的比例','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(pct),
         'aria-valuetext':'已付 '+money(st.paid)+'，待付 '+money(st.due)}, h('i',{style:'width:'+ratio.toFixed(2)+'%'})),
       h('dl',{class:'paynums'},
@@ -1642,7 +1701,12 @@ function renderBudget(){
         h('div',{}, h('dt',{text:'待付'}), h('dd',{text:money(st.due)}))),
       h('p',{class:'small-note',text:kinds.join('、')+'。'})));
   } else payEl.replaceChildren();
-  const inp=$('#lib-budget'); if (document.activeElement!==inp) inp.value=B>0 ? String(B) : '';
+  // 手機上收合時的一行摘要
+  const plain=!B && !st.count;
+  const sumMain=over ? '超出預算 '+money(st.spent-B) : B>0 ? '剩餘 '+money(left) : st.count ? '已勾選 '+money(st.spent) : '預算與付款進度';
+  const sumSub=allPay>0 ? '已付 '+pct+'%' : plain ? '還沒設定' : '';
+  $('#budSum').replaceChildren(h('b',{class:over?'over':plain?'plain':null,text:sumMain}), sumSub?h('span',{class:'sub',text:sumSub}):null);
+  const inp=$('#lib-budget'); if (document.activeElement!==inp) inp.value=amountText(B);
   const note=[st.count ? '已勾選 '+st.count+' 件，合計 '+money(st.spent)+'。' : '在下面的清單勾選「確定要」，金額就會算進來。'];
   if (st.noPrice) note.push('其中 '+st.noPrice+' 件還沒填價格，沒有算進去。');
   if (!B) note.push('填入預算總額，就能看到還剩多少。');
@@ -1673,20 +1737,17 @@ function setPay(id, v){
 // 訂金邊打邊存：只更新預算和這一行說明，不重畫卡片，才不會打到一半游標跑掉
 function setDeposit(id, inp){
   const f=S.data.furniture && S.data.furniture[id]; if (!f) return;
-  const half=inp.value.replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)), clean=half.replace(/\D/g,'').slice(0,9);
-  if (clean!==inp.value) inp.value=clean;
-  const x=parseInt(clean,10);
-  f.deposit=x>0 ? x : '';
+  f.deposit=readAmount(inp);
   save('furniture/'+id); renderBudget();
   const p=inp.closest('.paybox').querySelector('.paytxt'), [t,cls]=payInfo(f);
   if (p){ p.textContent=t; p.className='paytxt'+(cls?' '+cls:''); p.hidden=!t; }
 }
 function payInfo(f){
   const p=payOf(f), dep=depOf(f), cost=costOf(f);
-  if (p==='full') return hasPrice(f) ? ['已付 '+money(cost),'done'] : ['',''];    // 沒填價格時，上面那一行已經提醒過了
+  if (!hasPrice(f)) return ['',''];                    // 沒填價格時，數量那一行已經提醒過了
+  if (p==='full') return ['已付 '+money(cost),'done'];
   if (p!=='deposit') return ['',''];
   if (!dep) return ['填入訂金，就會算出尾款。','hint'];
-  if (!hasPrice(f)) return ['還沒填價格，算不出尾款。','warnt'];
   if (dep>cost) return ['訂金比總價 '+money(cost)+' 還多，請確認。','warnt'];
   return ['尾款 '+money(cost-dep),''];
 }
@@ -1696,10 +1757,14 @@ function payBox(id, f){
     h('select',{id:'pay-'+id,'data-k':'pay-'+id,'data-pay':p,onchange:e=>setPay(id,e.target.value)},
       ...PAYS.map(([v,t])=>h('option',{value:v,selected:v===p,text:t}))));
   if (p==='deposit'){
-    const on=e=>{ if (!e.isComposing) setDeposit(id,e.target); };
+    // 正在輸入時顯示純數字，其他時候顯示千分位
+    const a=document.activeElement, typing=!!a && a.id==='dep-'+id, dep=depOf(f);
     box.append(h('label',{for:'dep-'+id,text:'訂金'}),
-      h('input',{id:'dep-'+id,'data-k':'dep-'+id,type:'text',inputmode:'numeric',autocomplete:'off',placeholder:'例如 5000',
-        value:depOf(f) ? String(depOf(f)) : '',oninput:on,oncompositionend:e=>setDeposit(id,e.target)}));
+      h('input',{id:'dep-'+id,'data-k':'dep-'+id,type:'text',inputmode:'numeric',autocomplete:'off',placeholder:'例如 5,000',
+        value:dep ? (typing ? String(dep) : amountText(dep)) : '',
+        oninput:e=>{ if (!e.isComposing) setDeposit(id,e.target); },oncompositionend:e=>setDeposit(id,e.target),
+        onfocus:e=>amountFocus(e.target),
+        onblur:e=>{ const g=S.data.furniture && S.data.furniture[id]; e.target.value=g ? amountText(depOf(g)) : ''; }}));
   }
   const [t,cls]=payInfo(f);
   box.append(h('p',{class:'paytxt'+(cls?' '+cls:''),text:t,hidden:!t}));
@@ -1716,7 +1781,8 @@ function wantRow(id, f){
     h('button',{type:'button','data-k':'qm-'+id,'aria-label':'數量減一',disabled:q<=1,text:'−',onclick:()=>setQty(id,q-1)}),
     h('span',{text:'× '+q}),
     h('button',{type:'button','data-k':'qp-'+id,'aria-label':'數量加一',disabled:q>=999,text:'＋',onclick:()=>setQty(id,q+1)})));
-  const sub=hasPrice(f) ? (q>1 ? '小計 '+money(costOf(f)) : '') : '還沒填價格，沒算進預算';
+  const sub=hasPrice(f) ? (q>1 ? '小計 '+money(costOf(f)) : '')
+    : payOf(f)==='deposit' ? '還沒填價格：沒算進預算，也算不出尾款' : '還沒填價格，沒算進預算';
   if (sub) row.append(h('span',{class:'sub'+(hasPrice(f)?'':' warnt'),text:sub}));
   return wrap;
 }
@@ -1811,19 +1877,35 @@ function renderLibTools(){
   }
   box.replaceChildren(...kids);
 }
-function openLibForm(id){
+function openLibForm(id, needDims){
   const f=id && S.data.furniture && S.data.furniture[id];
   if (L.form && L.form.fileUrl) URL.revokeObjectURL(L.form.fileUrl);
   const str=v=>(v===''||v==null)?'':String(v), dim=v=>n(v)>0?String(v):'';
   L.form = f
     ? {id,top:topOf(f),cat:catOf(f.cat)?f.cat:'',name:f.name||'',price:hasPrice(f)?str(f.price):'',shop:f.shop||'',url:f.url||'',w:dim(f.w),d:dim(f.d),h:dim(f.h),
-       color:okColor(f.color),note:f.note||'',photo:f.photo||'',thumb:f.thumb||'',file:null,fileUrl:'',specs:Object.assign({},f.specs||{}),msg:'',err:false}
-    : {id:null,top:okTop(L.top),cat:catOf(L.cat)?L.cat:'',name:'',price:'',shop:'',url:'',w:'',d:'',h:'',color:'',note:'',photo:'',thumb:'',file:null,fileUrl:'',specs:{},msg:'',err:false};
+       color:okColor(f.color),note:f.note||'',photo:f.photo||'',thumb:f.thumb||'',file:null,fileUrl:'',specs:Object.assign({},f.specs||{}),msg:'',err:false,needDims:needDims===true}
+    : {id:null,top:okTop(L.top),cat:catOf(L.cat)?L.cat:'',name:'',price:'',shop:'',url:'',w:'',d:'',h:'',color:'',note:'',photo:'',thumb:'',file:null,fileUrl:'',specs:{},msg:'',err:false,needDims:false};
   L.note=''; renderLibForm(); renderLibBody();
-  $('#libForm').scrollIntoView({block:'start',behavior:'smooth'});
-  const i=$('#lf-name'); if (i) i.focus({preventScroll:true});
+  // 要補尺寸時，直接捲到寬的欄位
+  const i=$(L.form.needDims ? '#lf-w' : '#lf-name');
+  if (L.form.needDims && i) i.scrollIntoView({block:'center',behavior:'smooth'}); else $('#libForm').scrollIntoView({block:'start',behavior:'smooth'});
+  if (i) i.focus({preventScroll:true});
 }
-function closeLibForm(){ if (L.form && L.form.fileUrl) URL.revokeObjectURL(L.form.fileUrl); L.form=null; renderLibForm(); }
+// 表單關掉後，回到原本那張卡片（新增的話回到「新增收藏」按鈕），鍵盤焦點也放回去
+function backToCard(id){
+  requestAnimationFrame(()=>{
+    const el=id ? [...document.querySelectorAll('#libBody [data-k]')].find(q=>q.getAttribute('data-k')==='ed-'+id) : $('#libAdd');
+    if (!el) return;
+    (el.closest('.lcard')||el).scrollIntoView({block:'center',behavior:'smooth'});
+    el.focus({preventScroll:true});
+  });
+}
+function closeLibForm(){
+  if (!L.form) return;
+  const id=L.form.id;
+  if (L.form.fileUrl) URL.revokeObjectURL(L.form.fileUrl);
+  L.form=null; renderLibForm(); backToCard(id);
+}
 function renderLibForm(){ keepFocus($('#libForm'), drawLibForm); }
 function drawLibForm(){
   const box=$('#libForm'), F=L.form;
@@ -1842,7 +1924,7 @@ function drawLibForm(){
   sel.value=F.cat;
   const specs=specsOf(catOf(F.cat));
   const src=F.file ? (F.fileUrl||(F.fileUrl=URL.createObjectURL(F.file))) : (store.photoUrl(F.thumb)||store.photoUrl(F.photo));
-  const file=h('input',{id:'lf-photo',type:'file',accept:'image/*',onchange:e=>{
+  const file=h('input',{id:'lf-photo',type:'file',accept:'image/*','aria-label':'圖片（一張）',onchange:e=>{
     const fl=e.target.files && e.target.files[0]; if (!fl) return;
     if (F.fileUrl) URL.revokeObjectURL(F.fileUrl); F.file=fl; F.fileUrl=''; renderLibForm(); }});
   const prev=h('div',{class:'photoprev'});
@@ -1859,7 +1941,7 @@ function drawLibForm(){
     h('div',{style:'margin-top:8px'}, field('網址', inp('url',{type:'url',inputmode:'url',placeholder:'https://'}))),
     h('div',{class:'grid4',style:'grid-template-columns:repeat(3,minmax(0,1fr))'},
       field('寬（公分）', inp('w',numAttrs)), field('深（公分）', inp('d',numAttrs)), field('高（公分）', inp('h',numAttrs))),
-    h('p',{class:'small-note',style:'margin-top:4px',text:'尺寸可以先不填；填了寬和高才能放到立面圖上比對。'})
+    h('p',{class:'small-note'+(F.needDims?' warnt':''),style:'margin-top:4px',text:F.needDims ? '先填寬和高，才能放到立面圖上。' : '尺寸可以先不填；填了寬和高才能放到立面圖上比對。'})
   ];
   if (specs.length) kids.push(h('div',{class:'grid2'}, ...specs.map(sp=>field(sp.name||'規格',
     h('input',{type:'text',maxlength:'60',value:F.specs[sp.id]||'',oninput:e=>{ F.specs[sp.id]=e.target.value; }})))));
@@ -1914,14 +1996,18 @@ async function saveLibForm(btn){
   if (F.fileUrl) URL.revokeObjectURL(F.fileUrl);
   L.form=null;
   if (!libItems().some(e=>e[0]===id)){ L.top=F.top; L.cat='all'; }      // 存完切到看得到它的地方
+  if (!libItems().some(e=>e[0]===id)) L.show='all';
   L.note=photoErr ? '「'+name+'」已儲存，但圖片沒有上傳成功。' : '「'+name+'」已'+(old?'更新':'加入收藏庫')+'。';
-  renderLib();
+  renderLib(); backToCard(id);
 }
-function libActions(id, f){
+function libActions(id, f, noLink){
+  const ok=hasDims(f), link=noLink ? null : libLink(f);
+  // 還沒填尺寸的，按了直接帶去補寬和高
   return h('div',{class:'row'},
     h('button',{class:'btn small',type:'button','data-k':'ed-'+id,text:'編輯',onclick:()=>openLibForm(id)}),
-    h('button',{class:'btn small',type:'button',disabled:!hasDims(f),title:hasDims(f)?null:'要先填寬和高才能放到圖上',text:'放到圖上',
-      onclick:()=>go('main',()=>placeItem(specOf(id,f)))}));
+    h('button',{class:'btn small',type:'button','data-k':'pl-'+id,text:ok?'放到圖上':'先填尺寸',
+      onclick:()=>{ if (ok) go('main',()=>placeItem(specOf(id,f))); else openLibForm(id,true); }}),
+    link);
 }
 // 刪除收藏：先從清單拿掉並顯示「復原」，過了可復原的時間才真的把圖片刪掉
 function deleteLibItem(id){
@@ -1935,7 +2021,9 @@ function deleteLibItem(id){
     S.data.furniture[id]=copy; save('furniture/'+id); renderLib();
   }, ()=>{ store.removePhoto(copy.photo, copy.thumb); });
 }
-function libLink(f){ return /^https?:\/\//i.test(f.url||'') ? h('a',{href:f.url,target:'_blank',rel:'noopener noreferrer',text:'開啟網址'}) : null; }
+function libLink(f){
+  return /^https?:\/\//i.test(f.url||'') ? h('a',{class:'btn small',href:f.url,target:'_blank',rel:'noopener noreferrer','aria-label':'開啟網址：'+(f.name||'未命名'),text:'開啟網址'}) : null;
+}
 function libCard(id, f){
   const c=catOf(f.cat), full=store.photoUrl(f.photo);
   const img=photoImg(f,'lphoto',im=>(im.closest('a')||im).replaceWith(h('div',{class:'lphoto ph',text:'圖片載入失敗'})));
@@ -1945,18 +2033,16 @@ function libCard(id, f){
   const dl=h('dl',{class:'lspec'}), add=(k,v)=>{ if (v) dl.append(h('dt',{text:k}), h('dd',{text:v})); };
   add('尺寸', sizeText(f)); add('店家', f.shop);
   for (const sp of specsOf(c)) add(sp.name||'規格', f.specs && f.specs[sp.id]);
-  const link=libLink(f);
-  return h('article',{class:'lcard'+(f.want?' want':''),'data-card':id},
-    pic,
+  // 三塊：圖片、資訊、操作。手機上圖片和資訊左右排，沒有圖片就不留圖片區
+  return h('article',{class:'lcard'+(f.want?' want':'')+(img?'':' nopic'),'data-card':id},
+    h('div',{class:'lpic'}, pic),
     h('div',{class:'lbody'},
       h('div',{class:'lcat',text:placeText(f)}),
       h('h3',{}, okColor(f.color)?h('span',{class:'dot',style:'--c:'+okColor(f.color)}):null, h('span',{text:f.name||'未命名'})),
       priceText(f)?h('div',{class:'lprice',text:priceText(f)}):null,
       dl.childNodes.length?dl:null,
-      f.note?h('p',{class:'lnote',text:f.note}):null,
-      link?h('p',{class:'lnote'}, link):null,
-      wantRow(id,f),
-      libActions(id,f)));
+      f.note?h('p',{class:'lnote',text:f.note}):null),
+    h('div',{class:'lctl'}, wantRow(id,f), libActions(id,f)));
 }
 function libTable(list, c){
   const rows=list.slice().sort((a,b)=>(hasPrice(a[1])?Number(a[1].price):Infinity)-(hasPrice(b[1])?Number(b[1].price):Infinity) || n(a[1].ts)-n(b[1].ts));
@@ -1983,7 +2069,7 @@ function libTable(list, c){
   ];
   if (c) for (const sp of specsOf(c)) body.push(tr(sp.name||'規格',(id,f)=>f.specs && f.specs[sp.id],null,true));
   else body.push(tr('分類',(id,f)=>placeText(f),null,true));
-  body.push(tr('描述',(id,f)=>f.note), tr('網址',(id,f)=>libLink(f)||''), tr('',(id,f)=>libActions(id,f),'act'));
+  body.push(tr('描述',(id,f)=>f.note), tr('網址',(id,f)=>libLink(f)||''), tr('',(id,f)=>libActions(id,f,true),'act'));
   return h('div',{class:'cmpwrap'}, h('table',{class:'cmp'}, h('tbody',{}, ...body)));
 }
 function renderLibBody(){ keepFocus($('#libBody'), drawLibBody); }
@@ -1991,10 +2077,17 @@ function drawLibBody(){
   const box=$('#libBody'), list=libItems(), c=L.top==='all' ? null : catOf(L.cat), tk=topKey();
   $('#libModeCards').setAttribute('aria-pressed',String(L.mode==='cards'));
   $('#libModeTable').setAttribute('aria-pressed',String(L.mode==='table'));
+  $('#libShow').value=L.show; $('#libSort').value=L.sort;
+  $('#libSortWrap').hidden=L.mode==='table';              // 比較表固定由便宜排到貴
   const where=L.top==='all' ? '全部' : (tk?TOP_NAME[tk]:'未歸類')+(L.cat==='all' ? '' : ' › '+(L.cat==='none' ? '未分類' : ((c && c.name)||'未命名分類')));
-  $('#libCount').textContent=where+'：'+list.length+' 件';
+  $('#libCount').textContent=where+'：'+list.length+' 件'+(L.show==='all' ? '' : '（只顯示'+SHOWS[L.show]+'）');
   const note=$('#libNote'); note.hidden=!L.note; note.textContent=L.note||'';
   if (!list.length){
+    if (L.show!=='all'){
+      box.replaceChildren(h('p',{class:'empty',text:'這裡沒有「'+SHOWS[L.show]+'」的東西。'}),
+        h('div',{class:'row'}, h('button',{class:'btn small',type:'button','data-k':'showall',text:'顯示全部',onclick:()=>{ L.show='all'; renderLibBody(); $('#libShow').focus(); }})));
+      return;
+    }
     box.replaceChildren(h('p',{class:'empty',text: furnAll().length ? '這裡還沒有東西，按「＋ 新增收藏」加入第一件。'
       : '收藏庫還是空的。按「＋ 新增收藏」把看中的東西記下來：先選家具、家電或家飾，想分得更細，可以在各個類別裡自己新增分類（例如檯燈、椅子）。'}));
     return;
@@ -2005,7 +2098,13 @@ function drawLibBody(){
     if (!c) kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'選一個分類再看比較表，同一個分類的東西會逐項對齊，包含那個分類自訂的規格項目。'}));
     if (list.length>1) kids.push(h('p',{class:'small-note',style:'margin:0 0 8px',text:'有底色的列，表示這幾件在那一項不一樣。'}));
     kids.push(libTable(list,c));
-  } else kids.push(h('div',{class:'libgrid'}, ...list.slice().sort((a,b)=>n(b[1].ts)-n(a[1].ts)).map(([id,f])=>libCard(id,f))));
+  } else {
+    // 依價格排序時，沒填價格的排在最後
+    const pv=e=>hasPrice(e[1]) ? Number(e[1].price) : null, byNew=(a,b)=>n(b[1].ts)-n(a[1].ts);
+    const byPrice=dir=>(a,b)=>{ const x=pv(a), y=pv(b); return x===null ? (y===null ? byNew(a,b) : 1) : y===null ? -1 : (x-y)*dir || byNew(a,b); };
+    const sorter=L.sort==='plow' ? byPrice(1) : L.sort==='phigh' ? byPrice(-1) : byNew;
+    kids.push(h('div',{class:'libgrid'}, ...list.slice().sort(sorter).map(([id,f])=>libCard(id,f))));
+  }
   box.replaceChildren(...kids);
 }
 // 別人改了資料時更新畫面；正在輸入的區塊不重畫
@@ -2018,12 +2117,29 @@ $('#libBack').addEventListener('click', ()=>go('main'));
 $('#libAdd').addEventListener('click', ()=>openLibForm(null));
 $('#libModeCards').addEventListener('click', ()=>{ L.mode='cards'; renderLibBody(); });
 $('#libModeTable').addEventListener('click', ()=>{ L.mode='table'; renderLibBody(); });
-$('#lib-budget').addEventListener('input', e=>{
-  const x=parseFloat(e.target.value);
+$('#libShow').addEventListener('change', e=>{ L.show=SHOWS[e.target.value] ? e.target.value : 'all'; L.note=''; renderLibBody(); });
+$('#libSort').addEventListener('change', e=>{ L.sort=e.target.value; renderLibBody(); });
+// 手機上的預算摘要：點一下展開或收合，記住上次的選擇
+let budOpen=false; try { budOpen=localStorage.getItem('fushenhuo.budOpen')==='1'; } catch(e){}
+function setBudOpen(on){
+  budOpen=!!on; try { localStorage.setItem('fushenhuo.budOpen', budOpen?'1':'0'); } catch(e){}
+  $('#libBudget').classList.toggle('shut',!budOpen);
+  $('#budToggle').setAttribute('aria-expanded',String(budOpen));
+  $('#budChev').textContent=budOpen ? '收合' : '展開';
+}
+$('#budToggle').addEventListener('click', ()=>setBudOpen(!budOpen));
+setBudOpen(budOpen);
+const budIn=$('#lib-budget');
+function setBudget(){
+  const x=readAmount(budIn);
   if (!S.data.settings) S.data.settings={};
-  S.data.settings.budget={total:x>0 ? Math.round(x) : ''};
+  S.data.settings.budget={total:x};
   save('settings/budget'); renderBudget();
-});
+}
+budIn.addEventListener('input', e=>{ if (!e.isComposing) setBudget(); });
+budIn.addEventListener('compositionend', setBudget);
+budIn.addEventListener('focus', ()=>amountFocus(budIn));
+budIn.addEventListener('blur', ()=>{ budIn.value=amountText(budgetTotal()); });
 
 /* ---------- 工具列、分頁 ---------- */
 function setTab(t){
