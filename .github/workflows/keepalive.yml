@@ -1,0 +1,32 @@
+# Supabase 免費專案大約一週沒人使用就會被暫停，暫停後網站會連不上共用資料庫。
+# 這個排程每兩天讀一次資料表，讓專案保持啟用。只讀取、不寫入。
+# 如果這個工作失敗（GitHub 會寄信通知），通常代表專案已經被暫停，
+# 要到 Supabase 後台把 fushenhuo 專案按 Resume。
+name: 保持資料庫啟用
+
+on:
+  schedule:
+    - cron: '23 2 */2 * *'   # 每兩天一次，UTC 02:23（台灣時間 10:23）
+  workflow_dispatch:          # 也可以在 GitHub 的 Actions 頁面手動執行
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # 和 config.js 相同的網址與 Publishable key（本來就是公開的）
+      SUPABASE_URL: https://wceexojfhfrmheoiqvnd.supabase.co
+      SUPABASE_KEY: sb_publishable_HBHirL9e63JHE7fjE7MGJQ_5EZ3xP-W
+    steps:
+      - name: 讀一筆資料
+        run: |
+          code=$(curl -s -o /tmp/out.txt -w '%{http_code}' --max-time 30 \
+            "$SUPABASE_URL/rest/v1/fushenhuo_docs?select=path&limit=1" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" || true)
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "資料庫沒有回應，專案可能被暫停了，請到 Supabase 後台按 Resume。"
+            exit 1
+          fi
